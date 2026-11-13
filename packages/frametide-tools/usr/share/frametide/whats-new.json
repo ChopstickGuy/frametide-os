@@ -1,6 +1,35 @@
 {
  "releases": [
   {
+   "id": "2026-11-13",
+   "date": "13.11.2026",
+   "title": "Android-Emulator",
+   "title_en": "Android Emulator",
+   "items": [
+    {
+     "icon": "phone-symbolic",
+     "title": "Android im App Store",
+     "title_en": "Android in the App Store",
+     "text": "Unter „Entwicklung“ gibt es jetzt den Android-Emulator: Android 13 läuft im Docker-Container und erscheint als Fenster auf dem Desktop – ideal zum Testen eigener Apps.",
+     "text_en": "Under “Development” you'll now find the Android Emulator: Android 13 runs in a Docker container and shows up as a window on your desktop – ideal for testing your own apps."
+    },
+    {
+     "icon": "utilities-terminal-symbolic",
+     "title": "adb und Android Studio",
+     "title_en": "adb and Android Studio",
+     "text": "Android Studio findet den Emulator automatisch. APKs einfach ins Android-Fenster ziehen. Anleitung: github.com/ChopstickGuy/frametide-os → docs/ANDROID.md",
+     "text_en": "Android Studio finds the emulator automatically. Just drag APKs into the Android window. Guide: github.com/ChopstickGuy/frametide-os → docs/ANDROID.md"
+    },
+    {
+     "icon": "computer-symbolic",
+     "title": "Braucht Virtualisierung",
+     "title_en": "Needs virtualization",
+     "text": "Der Emulator nutzt KVM. Meldet der Store, dass sie aus ist: im BIOS/UEFI „Intel VT-x“ bzw. „AMD-V/SVM“ einschalten.",
+     "text_en": "The emulator uses KVM. If the Store says it's off, enable “Intel VT-x” or “AMD-V/SVM” in the BIOS/UEFI."
+    }
+   ]
+  },
+  {
    "id": "2026-10-29",
    "date": "29.10.2026",
    "title": "Danke an alle Neuen!",

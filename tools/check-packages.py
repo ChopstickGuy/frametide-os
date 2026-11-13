@@ -68,7 +68,11 @@ def catalog_packages():
     import json
     path = os.path.join(ROOT, "packages/frametide-tools/usr/share/frametide/store/catalog.json")
     apps = [a for c in json.load(open(path))["categories"] for a in c["apps"]]
-    return {a["ref"]: {"Store-Katalog"} for a in apps if a["source"] == "apt"}
+    pkgs = {a["ref"]: {"Store-Katalog"} for a in apps if a["source"] == "apt"}
+    for app in apps:  # Werkzeuge, die der Store für eine App mitinstalliert
+        for pkg in app.get("apt", []):
+            pkgs.setdefault(pkg, set()).add(f"Store-Katalog ({app['id']})")
+    return pkgs
 
 
 def language_packages(c):

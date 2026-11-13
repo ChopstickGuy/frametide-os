@@ -1052,6 +1052,22 @@
      "summary_en": "Android development"
     },
     {
+     "id": "android-emulator",
+     "name": "Android-Emulator",
+     "name_en": "Android Emulator",
+     "summary": "Android 13 im Docker-Container – Apps testen, adb und Android Studio (ca. 2,7 GB)",
+     "summary_en": "Android 13 in a Docker container – test apps, adb and Android Studio (approx. 2.7 GB)",
+     "icon": "frametide-android",
+     "source": "android",
+     "ref": "ft-android",
+     "apt": [
+      "podman",
+      "adb",
+      "scrcpy"
+     ],
+     "featured": true
+    },
+    {
      "id": "godot",
      "name": "Godot",
      "summary": "Spiele-Engine",

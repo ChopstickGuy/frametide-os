@@ -7,11 +7,14 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import devtools  # noqa: E402
 import frametide_common as ft  # noqa: E402
 from frametide_common import Adw, Gio, Gtk, _  # noqa: E402
 
 SOURCE_LABEL = {"apt": "Ubuntu", "flatpak": "Flathub", "craft": "ArtCraft", "devbox": "Container",
-                "vendor": _("Hersteller"), "github": "GitHub"}
+                "vendor": _("Hersteller"), "github": "GitHub", "android": "Container"}
+# Apps mit „Öffnen“ als Hauptknopf und eigenem „Entfernen“
+CONTAINER_SOURCES = ("devbox", "android")
 
 
 def set_extension_enabled(uuid, enabled):
@@ -64,7 +67,7 @@ class AppCard(Gtk.Box):
     def update(self):
         busy = self.store.busy_id == self.app["id"]
         queued = self.app["id"] in self.store.queue_ids()
-        container = self.app["source"] == "devbox"
+        container = self.app["source"] in CONTAINER_SOURCES
         self.remove_btn.set_visible(container and self.installed() and not (busy or queued))
         if busy or queued:
             box = Gtk.Box(spacing=6, halign=Gtk.Align.CENTER)
@@ -93,8 +96,13 @@ class AppCard(Gtk.Box):
     def on_clicked(self, _button):
         if self.installed() and self.app["source"] == "devbox":
             self.store.open_container(self.app)
+        elif self.installed() and self.app["source"] == "android":
+            Gio.Subprocess.new(["frametide-android"], Gio.SubprocessFlags.NONE)
         elif self.installed():
             self.store.confirm_remove(self.app)
+        elif self.app["source"] == "android" and devtools.kvm_problem():
+            self.store.explain(_("{app} braucht Virtualisierung").format(app=self.app["name"]),
+                               devtools.kvm_problem())
         elif self.app.get("experimental"):
             self.store.confirm_experimental(self.app)
         else:
@@ -215,7 +223,7 @@ class StoreWindow(Adw.ApplicationWindow):
     def is_installed(self, app):
         if app["source"] == "flatpak":
             return app["ref"] in self.flatpak_installed
-        if app["source"] == "devbox":
+        if app["source"] in CONTAINER_SOURCES:
             return app["ref"] in self.containers
         if app["source"] == "github":
             return os.path.exists(f"/opt/frametide/tools/{app['ref']}/VERSION")
@@ -257,6 +265,14 @@ class StoreWindow(Adw.ApplicationWindow):
             argv = ["sh", "-c", f"{shlex.join(create)} && distrobox enter {shlex.quote(ref)} -- true"]
         elif src == "devbox":
             argv = ["distrobox", "rm", "--force", ref]
+        elif src == "android" and action == "install":
+            # Fehlende Werkzeuge (adb, scrcpy …) aus „apt“; das Anlegen lädt das Image (ca. 2,7 GB)
+            missing = [pkg for pkg in app.get("apt", []) if not shutil.which(pkg)]
+            steps = [shlex.join(ft.helper_argv("install", *missing))] if missing else []
+            steps.append(shlex.join(devtools.android_container_argv("create")))
+            argv = ["sh", "-c", " && ".join(steps)]
+        elif src == "android":
+            argv = devtools.android_remove_argv()
         elif src == "craft" and action == "install":
             argv = ft.helper_argv("craft-install", ref)
         elif src == "vendor" and action == "install":
@@ -283,6 +299,8 @@ class StoreWindow(Adw.ApplicationWindow):
 
     def job_done(self, app, action, status):
         self.refresh_state()
+        if app["source"] == "android":
+            devtools.android_menu_entry(self.is_installed(app))
         if status == 0 and app.get("gnome_extension"):
             # GNOME-Erweiterung für diesen Benutzer ein-/ausschalten; geladen wird sie nach dem Neuanmelden
             set_extension_enabled(app["gnome_extension"], action == "install")
@@ -323,6 +341,11 @@ class StoreWindow(Adw.ApplicationWindow):
                 return
         self.toasts.add_toast(Adw.Toast(title=_("Kein Terminal gefunden"), timeout=4))
 
+    def explain(self, heading, body):
+        dialog = Adw.MessageDialog(transient_for=self, heading=heading, body=body)
+        dialog.add_response("ok", _("OK"))
+        dialog.present()
+
     def confirm_experimental(self, app):
         dialog = Adw.MessageDialog(
             transient_for=self, heading=_("{app} ist experimentell").format(app=app["name"]),
@@ -335,8 +358,10 @@ class StoreWindow(Adw.ApplicationWindow):
         dialog.present()
 
     def confirm_remove(self, app):
+        body = (_("Das Android-Gerät samt installierter Apps wird gelöscht, rund 6 GB werden frei.")
+                if app["source"] == "android" else _("Deine eigenen Dateien bleiben erhalten."))
         dialog = Adw.MessageDialog(transient_for=self, heading=_("{app} entfernen?").format(app=app["name"]),
-                                   body=_("Deine eigenen Dateien bleiben erhalten."))
+                                   body=body)
         dialog.add_response("cancel", _("Abbrechen"))
         dialog.add_response("remove", _("Entfernen"))
         dialog.set_response_appearance("remove", Adw.ResponseAppearance.DESTRUCTIVE)

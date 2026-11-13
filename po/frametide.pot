@@ -1,6 +1,62 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8\n"
 
+#: android.py:50
+msgid "Android startet nicht"
+msgstr ""
+
+#: android.py:89
+msgid "Android bootet …"
+msgstr ""
+
+#: android.py:89
+msgid "Beim ersten Start wird das Gerät angelegt – das dauert ein bis zwei Minuten, danach geht es schneller."
+msgstr ""
+
+#: android.py:20
+msgid "Android-Emulator"
+msgstr ""
+
+#: android.py:26
+msgid "Bildschirm öffnen"
+msgstr ""
+
+#: android.py:28
+msgid "Android beenden"
+msgstr ""
+
+#: android.py:74
+msgid "Neues Android-Image wird geladen (ca. 2,7 GB) …"
+msgstr ""
+
+#: android.py:105
+msgid "Android läuft"
+msgstr ""
+
+#: android.py:64
+msgid "Android wird gestartet …"
+msgstr ""
+
+#: android.py:64
+msgid "Der Container startet. Gibt es ein neues Image, wird es zuerst geladen."
+msgstr ""
+
+#: android.py:106
+msgid "adb: {address} – Android Studio findet den Emulator automatisch.\nFenster schließen beendet Android."
+msgstr ""
+
+#: android.py:112
+msgid "Android ist nach {minutes} Minuten nicht fertig. Log: podman logs {name}"
+msgstr ""
+
+#: android.py:59
+msgid "Es fehlt: {tools}. Entferne den Android-Emulator im Store und installiere ihn neu."
+msgstr ""
+
+#: android.py:84
+msgid "Fehlercode {code}"
+msgstr ""
+
 #: audio.py:111
 msgid "Mikrofon mit Rauschunterdrückung"
 msgstr ""
@@ -261,12 +317,16 @@ msgstr ""
 msgid "Über dieses System"
 msgstr ""
 
-#: center.py:746
+#: center.py:747
 msgid "Leistung"
 msgstr ""
 
-#: center.py:773
+#: center.py:772
 msgid "Werkzeuge"
+msgstr ""
+
+#: center.py:810
+msgid "Einstellung wird angewendet …"
 msgstr ""
 
 #: center.py:57
@@ -533,55 +593,55 @@ msgstr ""
 msgid "Arbeitsspeicher"
 msgstr ""
 
-#: center.py:748
+#: center.py:749
 msgid "x86-64-v3-optimierte Pakete"
 msgstr ""
 
-#: center.py:749
+#: center.py:750
 msgid "Schnellere Pakete für CPUs ab Intel Haswell / AMD Zen (experimentell)"
 msgstr ""
 
-#: center.py:750
+#: center.py:751
 msgid "AMD-GPU-Übertaktung freischalten"
 msgstr ""
 
-#: center.py:751
+#: center.py:752
 msgid "Erlaubt Übertakten und Undervolting in CoreCtrl. Neustart nötig."
 msgstr ""
 
-#: center.py:752
+#: center.py:753
 msgid "CPU-Sicherheitsbremsen abschalten"
 msgstr ""
 
-#: center.py:753
+#: center.py:754
 msgid "Mehr Leistung v. a. auf älteren CPUs, aber weniger Schutz vor Spectre & Co. Nur für reine Gaming-PCs. Neustart nötig."
 msgstr ""
 
-#: center.py:774
+#: center.py:773
 msgid "Was ist neu"
 msgstr ""
 
-#: center.py:774
+#: center.py:773
 msgid "Die Neuerungen des letzten Frametide-Updates"
 msgstr ""
 
-#: center.py:775
+#: center.py:774
 msgid "Anzeigen"
 msgstr ""
 
-#: center.py:779
+#: center.py:778
 msgid "Misst CPU, Speicher, Latenz, SSD und GPU (ca. 4 Minuten). Ergebnis: ~/.local/share/frametide-bench"
 msgstr ""
 
-#: center.py:781
+#: center.py:780
 msgid "Starten"
 msgstr ""
 
-#: center.py:784
+#: center.py:783
 msgid "Windows-Umzug"
 msgstr ""
 
-#: center.py:785
+#: center.py:784
 msgid "Dateien, Lesezeichen, WLAN und Steam-Spiele von Windows übernehmen"
 msgstr ""
 
@@ -615,10 +675,6 @@ msgstr ""
 
 #: center.py:531
 msgid "Rauschunterdrückung konnte nicht gestartet werden."
-msgstr ""
-
-#: center.py:609
-msgid "Einstellung wird angewendet …"
 msgstr ""
 
 #: center.py:618
@@ -709,7 +765,7 @@ msgstr ""
 msgid "Sensoren werden erkannt …"
 msgstr ""
 
-#: center.py:782
+#: center.py:781
 msgid "Benchmark läuft – bitte nichts anderes starten …"
 msgstr ""
 
@@ -989,15 +1045,23 @@ msgstr ""
 msgid "Version {v}"
 msgstr ""
 
-#: devtools.py:309
+#: devtools.py:171
+msgid "Virtualisierung ist ausgeschaltet. Schalte im BIOS/UEFI „Intel VT-x“ bzw. „AMD-V/SVM“ ein und starte neu."
+msgstr ""
+
+#: devtools.py:174
+msgid "Kein Zugriff auf /dev/kvm. Einmal ab- und wieder anmelden hilft meistens."
+msgstr ""
+
+#: devtools.py:400
 msgid "Der Ordner {path} existiert bereits."
 msgstr ""
 
-#: devtools.py:340
+#: devtools.py:431
 msgid "Projekt angelegt"
 msgstr ""
 
-#: devtools.py:334
+#: devtools.py:425
 msgid "Erstellt mit Frametide OS ({template})."
 msgstr ""
 
@@ -1373,128 +1437,132 @@ msgstr ""
 msgid "Verbunden"
 msgstr ""
 
-#: store.py:14
+#: store.py:15
 msgid "Hersteller"
 msgstr ""
 
-#: store.py:310
+#: store.py:328
 msgid "Später"
 msgstr ""
 
-#: store.py:311
+#: store.py:329
 msgid "Jetzt abmelden"
 msgstr ""
 
-#: store.py:332
+#: store.py:355
 msgid "Trotzdem installieren"
 msgstr ""
 
-#: store.py:341
-msgid "Entfernen"
+#: store.py:361
+msgid "Das Android-Gerät samt installierter Apps wird gelöscht, rund 6 GB werden frei."
 msgstr ""
 
-#: store.py:359
-msgid "Suche"
-msgstr ""
-
-#: store.py:125
-msgid "Entdecken"
-msgstr ""
-
-#: store.py:127
-msgid "Installiert"
-msgstr ""
-
-#: store.py:140
-msgid "Apps suchen – auch auf ganz Flathub"
-msgstr ""
-
-#: store.py:309
-msgid "Einmal ab- und wieder anmelden – danach erscheint es oben rechts in den Schnelleinstellungen."
-msgstr ""
-
-#: store.py:339
+#: store.py:362
 msgid "Deine eigenen Dateien bleiben erhalten."
 msgstr ""
 
-#: store.py:363
+#: store.py:366
+msgid "Entfernen"
+msgstr ""
+
+#: store.py:384
+msgid "Suche"
+msgstr ""
+
+#: store.py:133
+msgid "Entdecken"
+msgstr ""
+
+#: store.py:135
+msgid "Installiert"
+msgstr ""
+
+#: store.py:148
+msgid "Apps suchen – auch auf ganz Flathub"
+msgstr ""
+
+#: store.py:327
+msgid "Einmal ab- und wieder anmelden – danach erscheint es oben rechts in den Schnelleinstellungen."
+msgstr ""
+
+#: store.py:388
 msgid "Im Store"
 msgstr ""
 
-#: store.py:383
+#: store.py:408
 msgid "Weitere Apps von Flathub"
 msgstr ""
 
-#: store.py:201
+#: store.py:209
 msgid "Aus dem Store installierte Apps. Updates gibt es im Frametide Center."
 msgstr ""
 
-#: store.py:294
+#: store.py:312
 msgid "{app} wurde installiert"
 msgstr ""
 
-#: store.py:294
+#: store.py:312
 msgid "{app} wurde entfernt"
 msgstr ""
 
-#: store.py:324
+#: store.py:342
 msgid "Kein Terminal gefunden"
 msgstr ""
 
-#: store.py:330
+#: store.py:353
 msgid "Diese Software ist noch sehr neu. Sie kann Fehler haben – bei Problemen einfach wieder entfernen."
 msgstr ""
 
-#: store.py:46
+#: store.py:49
 msgid "Experimentell"
 msgstr ""
 
-#: store.py:179
+#: store.py:187
 msgid "Willkommen im Frametide Store"
 msgstr ""
 
-#: store.py:181
+#: store.py:189
 msgid "Spiele, Kreativ-Apps, Office und Werkzeuge – geprüft und mit einem Klick installiert."
 msgstr ""
 
-#: store.py:187
+#: store.py:195
 msgid "Komplettes ArtCraft-Paket installieren"
 msgstr ""
 
-#: store.py:191
+#: store.py:199
 msgid "Alle installieren"
 msgstr ""
 
-#: store.py:308
+#: store.py:326
 msgid "{app} ist installiert"
 msgstr ""
 
-#: store.py:328
+#: store.py:351
 msgid "{app} ist experimentell"
 msgstr ""
 
-#: store.py:338
+#: store.py:363
 msgid "{app} entfernen?"
 msgstr ""
 
-#: store.py:73
+#: store.py:76
 msgid "Wartet"
 msgstr ""
 
-#: store.py:386
+#: store.py:411
 msgid "Versuch einen anderen Suchbegriff."
 msgstr ""
 
-#: store.py:73
+#: store.py:76
 msgid "Läuft …"
 msgstr ""
 
-#: store.py:188
+#: store.py:196
 msgid "{n} weitere Craft-Apps (Foto, Video, Vektor, Audio, CAD …)"
 msgstr ""
 
-#: store.py:302
-msgid "Fehlercode {code}"
+#: store.py:104
+msgid "{app} braucht Virtualisierung"
 msgstr ""
 
 #: welcome.py:30

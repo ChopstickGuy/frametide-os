@@ -155,6 +155,94 @@ def service_stop_argv(service):
     return ["podman", "stop", container_name(service[0])]
 
 
+# ------------------------------------------------------- Android-Emulator
+
+# github.com/HQarroum/docker-android (MIT): Android 13 mit Google APIs, kopflos, adb auf 5555.
+# Der Bildschirm kommt über scrcpy auf den Desktop.
+ANDROID_IMAGE = "docker.io/halimqarroum/docker-android:api-33"
+ANDROID_CONTAINER = "ft-android"
+ANDROID_VOLUME = "ft-android-data"
+ANDROID_ADB = "127.0.0.1:5555"
+
+
+def kvm_problem():
+    """None, wenn /dev/kvm benutzbar ist, sonst eine verständliche Erklärung."""
+    if not os.path.exists("/dev/kvm"):
+        return _("Virtualisierung ist ausgeschaltet. Schalte im BIOS/UEFI „Intel VT-x“ bzw. "
+                 "„AMD-V/SVM“ ein und starte neu.")
+    if not os.access("/dev/kvm", os.R_OK | os.W_OK):
+        return _("Kein Zugriff auf /dev/kvm. Einmal ab- und wieder anmelden hilft meistens.")
+    return None
+
+
+def android_resources():
+    """Arbeitsspeicher (MB) und Kerne für den Emulator: ein Viertel des RAMs, die Hälfte der Kerne."""
+    try:
+        total_mb = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") // 2**20
+    except (ValueError, OSError):
+        total_mb = 8192
+    memory = max(2048, min(8192, total_mb // 4 // 512 * 512))
+    cores = max(2, min(8, (os.cpu_count() or 4) // 2))
+    return memory, cores
+
+
+def android_container_argv(action="run"):
+    """„create“ beim Installieren, „run“ bei jedem Start.
+
+    Wie die Dienste: bei jedem Start neu anlegen und das Image auffrischen, die Daten (AVD mit
+    installierten Apps) liegen im Volume. „bridge“, weil das Image adb an eth0 weiterleitet.
+    Die Ports sind nur lokal erreichbar – adb ist ohne Anmeldung offen."""
+    memory, cores = android_resources()
+    return ["podman", action, *(["-d"] if action == "run" else []), "--replace", "--pull=newer",
+            "--name", ANDROID_CONTAINER, "--network", "bridge", "--device", "/dev/kvm",
+            "-p", "127.0.0.1:5554:5554", "-p", "127.0.0.1:5555:5555",
+            "-v", f"{ANDROID_VOLUME}:/data",
+            "-e", f"MEMORY={memory}", "-e", f"CORES={cores}", "-e", "SKIP_AUTH=true",
+            ANDROID_IMAGE]
+
+
+def android_remove_argv():
+    """Container, Daten und Image entfernen (gibt rund 6 GB frei)."""
+    return ["sh", "-c", f"podman rm -f {ANDROID_CONTAINER}; podman volume rm -f {ANDROID_VOLUME}; "
+                        f"podman rmi -f {ANDROID_IMAGE}; true"]
+
+
+def android_running():
+    code, out = run(["podman", "container", "inspect", "-f", "{{.State.Running}}", ANDROID_CONTAINER])
+    return code == 0 and out.strip() == "true"
+
+
+def android_boot_check_argv():
+    """Gibt „<Seriennummer> 1“ aus, sobald Android fertig gestartet ist.
+
+    adb findet lokale Emulatoren meist selbst (emulator-5554, so sieht ihn auch Android Studio);
+    sonst wird er über die Adresse verbunden."""
+    return ["sh", "-c", "adb start-server >/dev/null 2>&1; "
+                        "if adb devices | grep -q '^emulator-5554'; then s=emulator-5554; "
+                        f"else adb connect {ANDROID_ADB} >/dev/null 2>&1; s={ANDROID_ADB}; fi; "
+                        'echo "$s $(timeout 10 adb -s $s shell getprop sys.boot_completed 2>/dev/null)"']
+
+
+ANDROID_DESKTOP = os.path.join(HOME, ".local", "share", "applications", "org.frametide.Android.desktop")
+
+
+def android_menu_entry(installed):
+    """Eintrag im App-Menü nur, solange der Emulator installiert ist."""
+    if not installed:
+        if os.path.exists(ANDROID_DESKTOP):
+            os.remove(ANDROID_DESKTOP)
+        return
+    os.makedirs(os.path.dirname(ANDROID_DESKTOP), exist_ok=True)
+    with open(ANDROID_DESKTOP, "w") as f:
+        f.write("[Desktop Entry]\nType=Application\nName=Android Emulator\nName[de]=Android-Emulator\n"
+                "Name[es]=Emulador de Android\nName[it]=Emulatore Android\nName[pt]=Emulador Android\n"
+                "Comment=Android 13 in a container – apps, adb and Android Studio\n"
+                "Comment[de]=Android 13 im Container – Apps, adb und Android Studio\n"
+                "Exec=frametide-android\nIcon=frametide-android\nTerminal=false\n"
+                "Categories=Development;Emulator;\nKeywords=android;emulator;adb;docker;podman;scrcpy;\n"
+                "StartupNotify=true\n")
+
+
 # ------------------------------------------------------------------- Ports
 
 def listening_ports():

@@ -1195,3 +1195,54 @@ msgstr "Ho capito"
 
 msgid "UPDATE"
 msgstr "AGGIORNAMENTO"
+
+msgid "Android startet nicht"
+msgstr "Android non si avvia"
+
+msgid "Android bootet …"
+msgstr "Avvio di Android …"
+
+msgid "Beim ersten Start wird das Gerät angelegt – das dauert ein bis zwei Minuten, danach geht es schneller."
+msgstr "Il primo avvio crea il dispositivo: ci vogliono uno o due minuti, poi è più veloce."
+
+msgid "Android-Emulator"
+msgstr "Emulatore Android"
+
+msgid "Bildschirm öffnen"
+msgstr "Apri schermo"
+
+msgid "Android beenden"
+msgstr "Chiudi Android"
+
+msgid "Neues Android-Image wird geladen (ca. 2,7 GB) …"
+msgstr "Download della nuova immagine Android (circa 2,7 GB) …"
+
+msgid "Android läuft"
+msgstr "Android è in esecuzione"
+
+msgid "Android wird gestartet …"
+msgstr "Avvio di Android in corso …"
+
+msgid "Der Container startet. Gibt es ein neues Image, wird es zuerst geladen."
+msgstr "Il container si sta avviando. Se c'è una nuova immagine, viene scaricata prima."
+
+msgid "adb: {address} – Android Studio findet den Emulator automatisch.\nFenster schließen beendet Android."
+msgstr "adb: {address} – Android Studio trova l'emulatore automaticamente.\nChiudendo questa finestra si chiude Android."
+
+msgid "Android ist nach {minutes} Minuten nicht fertig. Log: podman logs {name}"
+msgstr "Android non è pronto dopo {minutes} minuti. Log: podman logs {name}"
+
+msgid "Es fehlt: {tools}. Entferne den Android-Emulator im Store und installiere ihn neu."
+msgstr "Manca: {tools}. Rimuovi l'Emulatore Android nello store e installalo di nuovo."
+
+msgid "Virtualisierung ist ausgeschaltet. Schalte im BIOS/UEFI „Intel VT-x“ bzw. „AMD-V/SVM“ ein und starte neu."
+msgstr "La virtualizzazione è disattivata. Attiva «Intel VT-x» o «AMD-V/SVM» nel BIOS/UEFI e riavvia."
+
+msgid "Kein Zugriff auf /dev/kvm. Einmal ab- und wieder anmelden hilft meistens."
+msgstr "Nessun accesso a /dev/kvm. Di solito basta uscire e rientrare."
+
+msgid "Das Android-Gerät samt installierter Apps wird gelöscht, rund 6 GB werden frei."
+msgstr "Il dispositivo Android e le app installate verranno eliminati, liberando circa 6 GB."
+
+msgid "{app} braucht Virtualisierung"
+msgstr "{app} richiede la virtualizzazione"

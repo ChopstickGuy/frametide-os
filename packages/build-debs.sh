@@ -77,6 +77,7 @@ PY
         install -Dm644 "$root/artwork/icon-store.svg" "$dir/usr/share/icons/hicolor/scalable/apps/frametide-store.svg"
         install -Dm644 "$root/artwork/icon-center.svg" "$dir/usr/share/icons/hicolor/scalable/apps/frametide-center.svg"
         install -Dm644 "$root/artwork/icon-dev.svg" "$dir/usr/share/icons/hicolor/scalable/apps/frametide-dev.svg"
+        install -Dm644 "$root/artwork/icon-android.svg" "$dir/usr/share/icons/hicolor/scalable/apps/frametide-android.svg"
         ;;
     frametide-earport)
         # AirPods-Unterstützung: aus dem geprüften Quellcode bauen (vendor/earport), samt Projekt-Tests
