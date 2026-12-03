@@ -27,6 +27,17 @@
      "summary_en": "Epic Games, GOG and Amazon Prime Gaming"
     },
     {
+     "id": "epic-games",
+     "name": "Epic Games Launcher",
+     "summary": "Der offizielle Launcher von Epic – mit Fortnite (Beta, braucht Secure Boot und TPM 2.0)",
+     "summary_en": "Epic's official launcher – with Fortnite (beta, needs Secure Boot and TPM 2.0)",
+     "icon": "EpicGamesLauncher",
+     "source": "vendor",
+     "ref": "epic-games",
+     "package": "epic-games-launcher",
+     "featured": true
+    },
+    {
      "id": "faugus",
      "name": "Faugus Launcher",
      "summary": "Battle.net (WoW, Diablo, Overwatch) und andere Windows-Launcher mit Proton starten – einfach",

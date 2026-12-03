@@ -25,5 +25,10 @@ if [ "$1" = configure ]; then
         udevadm trigger --subsystem-match=block --action=change || true
         udevadm control --reload-rules || true
         systemctl start --no-block frametide-power-profile.service 2>/dev/null || true
+        # Anti-Cheat-Parameter (92-frametide-anticheat.cfg) einmalig ins Bootmenü übernehmen
+        if [ -x /usr/sbin/update-grub ] && [ -f /boot/grub/grub.cfg ] \
+            && ! grep -q kexec_load_disabled /boot/grub/grub.cfg; then
+            update-grub || true
+        fi
     fi
 fi

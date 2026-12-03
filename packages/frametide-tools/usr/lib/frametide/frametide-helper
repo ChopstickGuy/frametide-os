@@ -24,6 +24,8 @@ CRAFT_REPOS = {
 VENDOR_DEBS = {
     "curseforge": ("https://curseforge.overwolf.com/downloads/curseforge-latest-linux.deb", "curseforge"),
     "sniffnet": ("https://github.com/GyulyVGC/sniffnet/releases/latest/download/Sniffnet_LinuxDEB_amd64.deb", "sniffnet"),
+    "epic-games": ("https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/"
+                   "EpicGamesLauncher-x86_64.deb", "epic-games-launcher"),
 }
 # Werkzeuge aus GitHub-Releases (SHA256-geprüft, nur die erwartete Programmdatei wird entpackt)
 GITHUB_TOOLS = {

@@ -1,6 +1,35 @@
 {
  "releases": [
   {
+   "id": "2026-12-03",
+   "date": "03.12.2026",
+   "title": "Fortnite auf Linux",
+   "title_en": "Fortnite on Linux",
+   "items": [
+    {
+     "icon": "input-gaming-symbolic",
+     "title": "Epic Games Launcher im App Store",
+     "title_en": "Epic Games Launcher in the App Store",
+     "text": "Epic lässt Fortnite jetzt als Beta unter Linux laufen. Den offiziellen Epic Games Launcher findest du im App Store unter „Gaming“.",
+     "text_en": "Epic now lets Fortnite run on Linux as a beta. You'll find the official Epic Games Launcher in the App Store under “Gaming”."
+    },
+    {
+     "icon": "security-high-symbolic",
+     "title": "System ist vorbereitet",
+     "title_en": "Your system is ready",
+     "text": "Frametide stellt alles ein, was Easy Anti-Cheat v2 verlangt. Im BIOS/UEFI müssen nur Secure Boot und TPM 2.0 an sein. Anleitung: github.com/ChopstickGuy/frametide-os → docs/FORTNITE.md",
+     "text_en": "Frametide sets up everything Easy Anti-Cheat v2 asks for. Only Secure Boot and TPM 2.0 need to be on in the BIOS/UEFI. Guide: github.com/ChopstickGuy/frametide-os → docs/FORTNITE.md"
+    },
+    {
+     "icon": "dialog-information-symbolic",
+     "title": "Noch eine Beta",
+     "title_en": "Still a beta",
+     "text": "Turniere gehen unter Linux noch nicht. Fehlt eine Voraussetzung, zeigt Fortnite nur eine Fehlermeldung – es gibt keinen Bann.",
+     "text_en": "Tournaments don't work on Linux yet. If something is missing, Fortnite just shows an error – there's no ban."
+    }
+   ]
+  },
+  {
    "id": "2026-11-13",
    "date": "13.11.2026",
    "title": "Android-Emulator",
