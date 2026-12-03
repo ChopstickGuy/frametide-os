@@ -54,6 +54,7 @@ Darunter ist es weiterhin Ubuntu: dieselben Pakete, dieselbe Dokumentation und f
 | **PC-Umzug** | Holt Dokumente, Fotos, Lesezeichen, WLAN-Netze und Steam-Spiele von einem Windows-Laufwerk. Windows wird dabei nur gelesen, nie verändert. |
 | **Bench** | Wiederholbarer Benchmark (CPU, Speicher, Latenz, SSD, GPU, Startzeit) mit JSON-Ergebnis zum Vergleichen. |
 | **Tasks** | Task-Manager auf <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>Esc</kbd>. |
+| **Jahresrückblick** | Jeden Dezember ein Rückblick wie Spotify Wrapped: Spielstunden, Top-Spiele, längste Nacht, dein Spielertyp – als Bild teilbar. Gezählt wird nur auf deinem PC. |
 
 Auf der Audio-Seite wählst du Headset, Lautsprecher oder Mikrofon, stellst die Lautstärke ein,
 testest dein Mikrofon und schaltest die **Rauschunterdrückung** ein. Sie läuft direkt in PipeWire

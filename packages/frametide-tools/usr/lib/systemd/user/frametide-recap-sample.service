@@ -1,0 +1,9 @@
+[Unit]
+Description=Frametide Recap: note activity for the year in review (stays on this PC)
+ConditionPathExists=!%h/.config/frametide/recap-tracking-off
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/lib/frametide/recap_tracker.py
+Nice=19
+IOSchedulingClass=idle

@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Year in Review
+Name[de]=Jahresrückblick
+Name[es]=Resumen del año
+Name[it]=Il tuo anno
+Name[pt]=Retrospetiva do ano
+Comment=Your year with Frametide: games, late nights and your player type
+Comment[de]=Dein Jahr mit Frametide: Spiele, lange Nächte und dein Spielertyp
+Comment[es]=Tu año con Frametide: juegos, noches largas y tu tipo de jugador
+Comment[it]=Il tuo anno con Frametide: giochi, notti lunghe e il tuo tipo di giocatore
+Comment[pt]=O teu ano com o Frametide: jogos, noites longas e o teu tipo de jogador
+Keywords=wrapped;recap;stats;statistics;Rückblick;Statistik;
+Exec=frametide-recap
+Icon=frametide-logo
+Terminal=false
+Categories=GNOME;GTK;Utility;
+StartupNotify=true

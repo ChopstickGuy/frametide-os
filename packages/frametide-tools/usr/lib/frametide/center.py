@@ -774,6 +774,22 @@ class SystemPage(Adw.PreferencesPage):
         news.add_suffix(button(_("Anzeigen"), "flat",
                                lambda: Gio.Subprocess.new(["frametide-whats-new"], Gio.SubprocessFlags.NONE)))
         tools.add(news)
+        import recap_data
+        recap = Adw.ActionRow(title=_("Jahresrückblick"),
+                              subtitle=_("Dein Jahr mit Frametide: Spiele, lange Nächte und dein Spielertyp"))
+        recap.add_suffix(button(_("Anzeigen"), "flat",
+                                lambda: Gio.Subprocess.new(["frametide-recap"], Gio.SubprocessFlags.NONE)))
+        tools.add(recap)
+        tracking = Adw.SwitchRow(title=_("Aktivität für den Rückblick merken"),
+                                 subtitle=_("Alle 5 Minuten: läuft ein Spiel, bist du aktiv? "
+                                            "Bleibt auf diesem PC, nichts wird hochgeladen."),
+                                 active=not os.path.exists(recap_data.TRACKING_OFF))
+        tracking.connect("notify::active", self.recap_tracking_changed)
+        tools.add(tracking)
+        self.recap_forget = Adw.ActionRow(title=_("Rückblick-Daten löschen"),
+                                          subtitle=_("Entfernt alles, was der Tracker gemerkt hat"))
+        self.recap_forget.add_suffix(button(_("Löschen"), "flat", self.recap_delete))
+        tools.add(self.recap_forget)
         bench = Adw.ActionRow(title="Frametide Bench",
                               subtitle=_("Misst CPU, Speicher, Latenz, SSD und GPU (ca. 4 Minuten). "
                                          "Ergebnis: ~/.local/share/frametide-bench"))
@@ -786,6 +802,32 @@ class SystemPage(Adw.PreferencesPage):
                                lambda: Gio.Subprocess.new(["frametide-migrate"], Gio.SubprocessFlags.NONE)))
         tools.add(move)
         self.add(tools)
+
+    def recap_tracking_changed(self, row, _param):
+        import recap_data
+        if row.get_active():
+            if os.path.exists(recap_data.TRACKING_OFF):
+                os.remove(recap_data.TRACKING_OFF)
+        else:
+            os.makedirs(os.path.dirname(recap_data.TRACKING_OFF), exist_ok=True)
+            open(recap_data.TRACKING_OFF, "w").close()
+
+    def recap_delete(self):
+        import shutil
+        import recap_data
+        dialog = Adw.AlertDialog(heading=_("Rückblick-Daten löschen?"),
+                                 body=_("Spielzeiten und Aktivität, die Frametide gemerkt hat, gehen verloren. "
+                                        "Der Rückblick nutzt danach nur noch Systemprotokoll und Steam."))
+        dialog.add_response("cancel", _("Abbrechen"))
+        dialog.add_response("delete", _("Löschen"))
+        dialog.set_response_appearance("delete", Adw.ResponseAppearance.DESTRUCTIVE)
+
+        def answered(_dialog, response):
+            if response == "delete":
+                shutil.rmtree(recap_data.TRACK_DIR, ignore_errors=True)
+                self.recap_forget.set_subtitle(_("Gelöscht"))
+        dialog.connect("response", answered)
+        dialog.present(self)
 
     def option_changed(self, row, _param, key):
         """Einstellung anwenden; solange sie läuft, sind die anderen Schalter gesperrt.

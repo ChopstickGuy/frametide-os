@@ -1247,3 +1247,296 @@ msgstr "The Android device and its installed apps will be deleted, freeing about
 
 msgid "{app} braucht Virtualisierung"
 msgstr "{app} needs virtualization"
+
+# Jahresrückblick
+msgid "Löschen"
+msgstr "Delete"
+
+msgid "Jahresrückblick"
+msgstr "Year in Review"
+
+msgid "Dein Jahr mit Frametide: Spiele, lange Nächte und dein Spielertyp"
+msgstr "Your year with Frametide: games, late nights and your player type"
+
+msgid "Aktivität für den Rückblick merken"
+msgstr "Keep track of activity for the recap"
+
+msgid "Alle 5 Minuten: läuft ein Spiel, bist du aktiv? Bleibt auf diesem PC, nichts wird hochgeladen."
+msgstr "Every 5 minutes: is a game running, are you active? Stays on this PC, nothing is uploaded."
+
+msgid "Rückblick-Daten löschen"
+msgstr "Delete recap data"
+
+msgid "Entfernt alles, was der Tracker gemerkt hat"
+msgstr "Removes everything the tracker has noted"
+
+msgid "Rückblick-Daten löschen?"
+msgstr "Delete recap data?"
+
+msgid "Spielzeiten und Aktivität, die Frametide gemerkt hat, gehen verloren. Der Rückblick nutzt danach nur noch Systemprotokoll und Steam."
+msgstr "Play times and activity Frametide has noted will be lost. The recap will then only use the system log and Steam."
+
+msgid "Gelöscht"
+msgstr "Deleted"
+
+msgid "Januar"
+msgstr "January"
+
+msgid "Februar"
+msgstr "February"
+
+msgid "März"
+msgstr "March"
+
+msgid "April"
+msgstr "April"
+
+msgid "Mai"
+msgstr "May"
+
+msgid "Juni"
+msgstr "June"
+
+msgid "Juli"
+msgstr "July"
+
+msgid "August"
+msgstr "August"
+
+msgid "September"
+msgstr "September"
+
+msgid "Oktober"
+msgstr "October"
+
+msgid "November"
+msgstr "November"
+
+msgid "Dezember"
+msgstr "December"
+
+msgid "Montag"
+msgstr "Monday"
+
+msgid "Dienstag"
+msgstr "Tuesday"
+
+msgid "Mittwoch"
+msgstr "Wednesday"
+
+msgid "Donnerstag"
+msgstr "Thursday"
+
+msgid "Freitag"
+msgstr "Friday"
+
+msgid "Samstag"
+msgstr "Saturday"
+
+msgid "Sonntag"
+msgstr "Sunday"
+
+msgid "Wir haben nachgezählt – ganz privat, direkt auf deinem PC."
+msgstr "We crunched the numbers – privately, right on your PC."
+
+msgid "Die Nachteule"
+msgstr "The Night Owl"
+
+msgid "{value} % deiner Zeit am PC lagen zwischen 22 und 4 Uhr. Der Mond ist dein festes Teammitglied."
+msgstr "{value}% of your PC time was between 10 pm and 4 am. The moon is a permanent member of your squad."
+
+msgid "Der Frühaufsteher"
+msgstr "The Early Bird"
+
+msgid "{value} % deiner Zeit am PC lagen vor 9 Uhr. Erst Kaffee, dann GG."
+msgstr "{value}% of your PC time was before 9 am. Coffee first, then GG."
+
+msgid "Der Code-Magier"
+msgstr "The Code Wizard"
+
+msgid "{value} Commits in einem Jahr. Deine Tastatur hätte gern Urlaub."
+msgstr "{value} commits in one year. Your keyboard would like a holiday."
+
+msgid "Der Marathon-Zocker"
+msgstr "The Marathon Gamer"
+
+msgid "{value} Stunden gezockt. Ausdauer: legendär."
+msgstr "{value} hours played. Stamina: legendary."
+
+msgid "Die treue Seele"
+msgstr "The Loyal One"
+
+msgid "Du und {value} – eine Beziehung, die hält."
+msgstr "You and {value} – a relationship that lasts."
+
+msgid "Der Wochenend-Krieger"
+msgstr "The Weekend Warrior"
+
+msgid "{value} % deiner Zeit am PC fielen aufs Wochenende. Montag ist nur ein Gerücht."
+msgstr "{value}% of your PC time fell on weekends. Monday is just a rumour."
+
+msgid "Der Sammler"
+msgstr "The Collector"
+
+msgid "{value} neue Apps und Spiele. Dein Verlauf ist ein kleines Museum."
+msgstr "{value} new apps and games. Your history is a small museum."
+
+msgid "Der Allrounder"
+msgstr "The All-Rounder"
+
+msgid "Ein bisschen von allem – genau die richtige Mischung."
+msgstr "A bit of everything – just the right mix."
+
+msgid "1 Stunde"
+msgstr "1 hour"
+
+msgid "Was für ein Jahr."
+msgstr "What a year."
+
+msgid "Mein Jahr mit Frametide"
+msgstr "My year with Frametide"
+
+msgid "DEIN TYP"
+msgstr "YOUR TYPE"
+
+msgid "{day}. {month}"
+msgstr "{month} {day}"
+
+msgid "DEIN JAHRESRÜCKBLICK"
+msgstr "YOUR YEAR IN REVIEW"
+
+msgid "Tippen oder wischen →"
+msgstr "Tap or swipe →"
+
+msgid "GEZOCKT"
+msgstr "PLAYED"
+
+msgid "Ein entspanntes Jahr – Gras anfassen zählt auch."
+msgstr "A chill year – touching grass counts too."
+
+msgid "Du hattest"
+msgstr "You had"
+
+msgid "Lieblinge."
+msgstr "favourites."
+
+msgid "Stunden PC an"
+msgstr "hours PC on"
+
+msgid "Mal hochgefahren"
+msgstr "boots"
+
+msgid "neue Apps"
+msgstr "new apps"
+
+msgid "Screenshots"
+msgstr "screenshots"
+
+msgid "CODE"
+msgstr "CODE"
+
+msgid "Commits"
+msgstr "commits"
+
+msgid "Ausgewertet nur auf deinem PC – nichts wird hochgeladen."
+msgstr "Worked out on your PC only – nothing is uploaded."
+
+msgid "Stunden gezockt"
+msgstr "hours played"
+
+msgid "Stunden am PC"
+msgstr "hours at the PC"
+
+msgid "TOP-SPIELE"
+msgstr "TOP GAMES"
+
+msgid "{n} Minuten"
+msgstr "{n} minutes"
+
+msgid "{n} Stunden"
+msgstr "{n} hours"
+
+msgid "Was für ein Jahr, {name}."
+msgstr "What a year, {name}."
+
+msgid "Stunde"
+msgstr "hour"
+
+msgid "Stunden"
+msgstr "hours"
+
+msgid "Gesamtspielzeit deiner Steam-Spiele, die du {year} gespielt hast."
+msgstr "Total playtime of the Steam games you played in {year}."
+
+msgid "Genug für ein paar richtig gute Abende."
+msgstr "Enough for a few really good evenings."
+
+msgid "Ab jetzt zählt Frametide selbst mit – nächstes Jahr mit Monaten und allen Launchern."
+msgstr "From now on Frametide counts along itself – next year with months and every launcher."
+
+msgid "LÄNGSTE NACHT"
+msgstr "LONGEST NIGHT"
+
+msgid "Am {date} um {time} Uhr warst du noch am PC."
+msgstr "On {date} at {time} you were still at your PC."
+
+msgid "DEIN JAHR IN ZAHLEN"
+msgstr "YOUR YEAR IN NUMBERS"
+
+msgid "Was dein PC so erlebt hat."
+msgstr "What your PC went through."
+
+msgid "Lieblingstag am PC"
+msgstr "Favourite day at the PC"
+
+msgid "Als Bild teilen"
+msgstr "Share as image"
+
+msgid "längste Nacht"
+msgstr "longest night"
+
+msgid "Lieblingstag"
+msgstr "favourite day"
+
+msgid "Dein Jahr wird ausgewertet …"
+msgstr "Crunching your year …"
+
+msgid "Bild gespeichert und in die Zwischenablage kopiert"
+msgstr "Image saved and copied to the clipboard"
+
+msgid "Seit {n} Tagen mit Frametide unterwegs."
+msgstr "On the road with Frametide for {n} days."
+
+msgid "Das sind {days} Tage am Stück."
+msgstr "That's {days} days straight."
+
+msgid "Deine Couch kennt inzwischen deine Form."
+msgstr "Your couch knows your shape by now."
+
+msgid "Dein Stuhl will langsam Miete von dir."
+msgstr "Your chair is starting to ask for rent."
+
+msgid "DEINE TOP {n}"
+msgstr "YOUR TOP {n}"
+
+msgid "Am fleißigsten warst du in {repo}."
+msgstr "You were busiest in {repo}."
+
+msgid "Git blame zeigt diesmal auf dich – im besten Sinne."
+msgstr "Git blame points at you this time – in the best way."
+
+msgid "Dein stärkster Monat: {month} mit {hours}"
+msgstr "Your biggest month: {month} with {hours}"
+
+msgid "Nur noch eine Runde, oder?"
+msgstr "Just one more round, right?"
+
+msgid "Rückblick nicht verfügbar"
+msgstr "Recap not available"
+
+msgid "Die Daten konnten nicht gelesen werden."
+msgstr "The data couldn't be read."
+
+msgid "Bild konnte nicht erstellt werden: {error}"
+msgstr "Couldn't create the image: {error}"
+

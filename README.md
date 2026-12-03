@@ -52,6 +52,7 @@ updates.
 | **PC Move** | Copies documents, photos, browser bookmarks, Wi-Fi networks and Steam games over from a Windows drive. Windows itself is only read, never changed. |
 | **Bench** | A repeatable benchmark (CPU, memory, latency, SSD, GPU, boot time) with JSON output you can compare. |
 | **Tasks** | A task manager on <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>. |
+| **Year in Review** | A Spotify-Wrapped-style recap every December: hours played, top games, longest night, your player type – shareable as an image. Counted only on your PC. |
 
 The audio page lets you pick headset, speakers or microphone, set volume, test your mic, and
 turn on **noise suppression**. It runs inside PipeWire (WebRTC), so it works in Discord, Teams

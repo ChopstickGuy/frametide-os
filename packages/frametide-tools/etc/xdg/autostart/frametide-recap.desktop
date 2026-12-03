@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Year in review
+Name[de]=Jahresrückblick
+Name[es]=Resumen del año
+Name[it]=Il tuo anno
+Name[pt]=Retrospetiva do ano
+Comment=Shows your Frametide year in review once in December
+Comment[de]=Zeigt im Dezember einmal deinen Frametide-Jahresrückblick
+Comment[es]=Muestra una vez en diciembre tu resumen del año en Frametide
+Comment[it]=Mostra una volta a dicembre il tuo anno con Frametide
+Comment[pt]=Mostra uma vez em dezembro a tua retrospetiva do ano no Frametide
+Exec=frametide-recap --if-due
+Icon=frametide-logo
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-Delay=25

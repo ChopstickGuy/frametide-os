@@ -1246,3 +1246,296 @@ msgstr "Se borrarán el dispositivo Android y sus apps instaladas; se liberan un
 
 msgid "{app} braucht Virtualisierung"
 msgstr "{app} necesita virtualización"
+
+# Jahresrückblick
+msgid "Löschen"
+msgstr "Eliminar"
+
+msgid "Jahresrückblick"
+msgstr "Resumen del año"
+
+msgid "Dein Jahr mit Frametide: Spiele, lange Nächte und dein Spielertyp"
+msgstr "Tu año con Frametide: juegos, noches largas y tu tipo de jugador"
+
+msgid "Aktivität für den Rückblick merken"
+msgstr "Registrar la actividad para el resumen"
+
+msgid "Alle 5 Minuten: läuft ein Spiel, bist du aktiv? Bleibt auf diesem PC, nichts wird hochgeladen."
+msgstr "Cada 5 minutos: ¿hay un juego abierto, estás activo? Se queda en este PC, no se sube nada."
+
+msgid "Rückblick-Daten löschen"
+msgstr "Eliminar datos del resumen"
+
+msgid "Entfernt alles, was der Tracker gemerkt hat"
+msgstr "Borra todo lo que ha registrado el contador"
+
+msgid "Rückblick-Daten löschen?"
+msgstr "¿Eliminar los datos del resumen?"
+
+msgid "Spielzeiten und Aktivität, die Frametide gemerkt hat, gehen verloren. Der Rückblick nutzt danach nur noch Systemprotokoll und Steam."
+msgstr "Se perderán los tiempos de juego y la actividad que Frametide ha registrado. Después, el resumen solo usará el registro del sistema y Steam."
+
+msgid "Gelöscht"
+msgstr "Eliminado"
+
+msgid "Januar"
+msgstr "enero"
+
+msgid "Februar"
+msgstr "febrero"
+
+msgid "März"
+msgstr "marzo"
+
+msgid "April"
+msgstr "abril"
+
+msgid "Mai"
+msgstr "mayo"
+
+msgid "Juni"
+msgstr "junio"
+
+msgid "Juli"
+msgstr "julio"
+
+msgid "August"
+msgstr "agosto"
+
+msgid "September"
+msgstr "septiembre"
+
+msgid "Oktober"
+msgstr "octubre"
+
+msgid "November"
+msgstr "noviembre"
+
+msgid "Dezember"
+msgstr "diciembre"
+
+msgid "Montag"
+msgstr "lunes"
+
+msgid "Dienstag"
+msgstr "martes"
+
+msgid "Mittwoch"
+msgstr "miércoles"
+
+msgid "Donnerstag"
+msgstr "jueves"
+
+msgid "Freitag"
+msgstr "viernes"
+
+msgid "Samstag"
+msgstr "sábado"
+
+msgid "Sonntag"
+msgstr "domingo"
+
+msgid "Wir haben nachgezählt – ganz privat, direkt auf deinem PC."
+msgstr "Hemos echado cuentas, en privado y directamente en tu PC."
+
+msgid "Die Nachteule"
+msgstr "El búho nocturno"
+
+msgid "{value} % deiner Zeit am PC lagen zwischen 22 und 4 Uhr. Der Mond ist dein festes Teammitglied."
+msgstr "El {value} % de tu tiempo en el PC fue entre las 22 y las 4. La luna ya es parte fija de tu equipo."
+
+msgid "Der Frühaufsteher"
+msgstr "El madrugador"
+
+msgid "{value} % deiner Zeit am PC lagen vor 9 Uhr. Erst Kaffee, dann GG."
+msgstr "El {value} % de tu tiempo en el PC fue antes de las 9. Primero café, luego GG."
+
+msgid "Der Code-Magier"
+msgstr "El mago del código"
+
+msgid "{value} Commits in einem Jahr. Deine Tastatur hätte gern Urlaub."
+msgstr "{value} commits en un año. Tu teclado pide vacaciones."
+
+msgid "Der Marathon-Zocker"
+msgstr "El jugador maratoniano"
+
+msgid "{value} Stunden gezockt. Ausdauer: legendär."
+msgstr "{value} horas jugadas. Resistencia: legendaria."
+
+msgid "Die treue Seele"
+msgstr "El alma fiel"
+
+msgid "Du und {value} – eine Beziehung, die hält."
+msgstr "Tú y {value}: una relación que dura."
+
+msgid "Der Wochenend-Krieger"
+msgstr "El guerrero de fin de semana"
+
+msgid "{value} % deiner Zeit am PC fielen aufs Wochenende. Montag ist nur ein Gerücht."
+msgstr "El {value} % de tu tiempo en el PC fue en fin de semana. El lunes es solo un rumor."
+
+msgid "Der Sammler"
+msgstr "El coleccionista"
+
+msgid "{value} neue Apps und Spiele. Dein Verlauf ist ein kleines Museum."
+msgstr "{value} apps y juegos nuevos. Tu historial es un pequeño museo."
+
+msgid "Der Allrounder"
+msgstr "El todoterreno"
+
+msgid "Ein bisschen von allem – genau die richtige Mischung."
+msgstr "Un poco de todo: la mezcla perfecta."
+
+msgid "1 Stunde"
+msgstr "1 hora"
+
+msgid "Was für ein Jahr."
+msgstr "Menudo año."
+
+msgid "Mein Jahr mit Frametide"
+msgstr "Mi año con Frametide"
+
+msgid "DEIN TYP"
+msgstr "TU TIPO"
+
+msgid "{day}. {month}"
+msgstr "{day} de {month}"
+
+msgid "DEIN JAHRESRÜCKBLICK"
+msgstr "TU RESUMEN DEL AÑO"
+
+msgid "Tippen oder wischen →"
+msgstr "Toca o desliza →"
+
+msgid "GEZOCKT"
+msgstr "JUGADO"
+
+msgid "Ein entspanntes Jahr – Gras anfassen zählt auch."
+msgstr "Un año tranquilo: salir a la calle también cuenta."
+
+msgid "Du hattest"
+msgstr "Tuviste"
+
+msgid "Lieblinge."
+msgstr "favoritos."
+
+msgid "Stunden PC an"
+msgstr "horas con el PC encendido"
+
+msgid "Mal hochgefahren"
+msgstr "arranques"
+
+msgid "neue Apps"
+msgstr "apps nuevas"
+
+msgid "Screenshots"
+msgstr "capturas"
+
+msgid "CODE"
+msgstr "CÓDIGO"
+
+msgid "Commits"
+msgstr "commits"
+
+msgid "Ausgewertet nur auf deinem PC – nichts wird hochgeladen."
+msgstr "Calculado solo en tu PC: no se sube nada."
+
+msgid "Stunden gezockt"
+msgstr "horas jugadas"
+
+msgid "Stunden am PC"
+msgstr "horas en el PC"
+
+msgid "TOP-SPIELE"
+msgstr "JUEGOS TOP"
+
+msgid "{n} Minuten"
+msgstr "{n} minutos"
+
+msgid "{n} Stunden"
+msgstr "{n} horas"
+
+msgid "Was für ein Jahr, {name}."
+msgstr "Menudo año, {name}."
+
+msgid "Stunde"
+msgstr "hora"
+
+msgid "Stunden"
+msgstr "horas"
+
+msgid "Gesamtspielzeit deiner Steam-Spiele, die du {year} gespielt hast."
+msgstr "Tiempo total de juego de los juegos de Steam que jugaste en {year}."
+
+msgid "Genug für ein paar richtig gute Abende."
+msgstr "Suficiente para unas cuantas noches geniales."
+
+msgid "Ab jetzt zählt Frametide selbst mit – nächstes Jahr mit Monaten und allen Launchern."
+msgstr "A partir de ahora Frametide cuenta por sí mismo: el año que viene, con meses y todos los launchers."
+
+msgid "LÄNGSTE NACHT"
+msgstr "LA NOCHE MÁS LARGA"
+
+msgid "Am {date} um {time} Uhr warst du noch am PC."
+msgstr "El {date} a las {time} seguías en el PC."
+
+msgid "DEIN JAHR IN ZAHLEN"
+msgstr "TU AÑO EN CIFRAS"
+
+msgid "Was dein PC so erlebt hat."
+msgstr "Lo que ha vivido tu PC."
+
+msgid "Lieblingstag am PC"
+msgstr "Día favorito en el PC"
+
+msgid "Als Bild teilen"
+msgstr "Compartir como imagen"
+
+msgid "längste Nacht"
+msgstr "noche más larga"
+
+msgid "Lieblingstag"
+msgstr "día favorito"
+
+msgid "Dein Jahr wird ausgewertet …"
+msgstr "Analizando tu año …"
+
+msgid "Bild gespeichert und in die Zwischenablage kopiert"
+msgstr "Imagen guardada y copiada al portapapeles"
+
+msgid "Seit {n} Tagen mit Frametide unterwegs."
+msgstr "{n} días junto a Frametide."
+
+msgid "Das sind {days} Tage am Stück."
+msgstr "Son {days} días seguidos."
+
+msgid "Deine Couch kennt inzwischen deine Form."
+msgstr "Tu sofá ya conoce tu forma."
+
+msgid "Dein Stuhl will langsam Miete von dir."
+msgstr "Tu silla empieza a pedirte alquiler."
+
+msgid "DEINE TOP {n}"
+msgstr "TU TOP {n}"
+
+msgid "Am fleißigsten warst du in {repo}."
+msgstr "Donde más trabajaste fue en {repo}."
+
+msgid "Git blame zeigt diesmal auf dich – im besten Sinne."
+msgstr "Esta vez git blame te señala a ti, en el buen sentido."
+
+msgid "Dein stärkster Monat: {month} mit {hours}"
+msgstr "Tu mejor mes: {month} con {hours}"
+
+msgid "Nur noch eine Runde, oder?"
+msgstr "Solo una partida más, ¿no?"
+
+msgid "Rückblick nicht verfügbar"
+msgstr "Resumen no disponible"
+
+msgid "Die Daten konnten nicht gelesen werden."
+msgstr "No se pudieron leer los datos."
+
+msgid "Bild konnte nicht erstellt werden: {error}"
+msgstr "No se pudo crear la imagen: {error}"
+

@@ -1246,3 +1246,296 @@ msgstr "Il dispositivo Android e le app installate verranno eliminati, liberando
 
 msgid "{app} braucht Virtualisierung"
 msgstr "{app} richiede la virtualizzazione"
+
+# Jahresrückblick
+msgid "Löschen"
+msgstr "Elimina"
+
+msgid "Jahresrückblick"
+msgstr "Il tuo anno"
+
+msgid "Dein Jahr mit Frametide: Spiele, lange Nächte und dein Spielertyp"
+msgstr "Il tuo anno con Frametide: giochi, notti lunghe e il tuo tipo di giocatore"
+
+msgid "Aktivität für den Rückblick merken"
+msgstr "Registra l'attività per il riepilogo"
+
+msgid "Alle 5 Minuten: läuft ein Spiel, bist du aktiv? Bleibt auf diesem PC, nichts wird hochgeladen."
+msgstr "Ogni 5 minuti: è aperto un gioco, sei attivo? Resta su questo PC, non viene caricato nulla."
+
+msgid "Rückblick-Daten löschen"
+msgstr "Elimina i dati del riepilogo"
+
+msgid "Entfernt alles, was der Tracker gemerkt hat"
+msgstr "Rimuove tutto ciò che il contatore ha registrato"
+
+msgid "Rückblick-Daten löschen?"
+msgstr "Eliminare i dati del riepilogo?"
+
+msgid "Spielzeiten und Aktivität, die Frametide gemerkt hat, gehen verloren. Der Rückblick nutzt danach nur noch Systemprotokoll und Steam."
+msgstr "I tempi di gioco e l'attività registrati da Frametide andranno persi. Il riepilogo userà poi solo il registro di sistema e Steam."
+
+msgid "Gelöscht"
+msgstr "Eliminato"
+
+msgid "Januar"
+msgstr "gennaio"
+
+msgid "Februar"
+msgstr "febbraio"
+
+msgid "März"
+msgstr "marzo"
+
+msgid "April"
+msgstr "aprile"
+
+msgid "Mai"
+msgstr "maggio"
+
+msgid "Juni"
+msgstr "giugno"
+
+msgid "Juli"
+msgstr "luglio"
+
+msgid "August"
+msgstr "agosto"
+
+msgid "September"
+msgstr "settembre"
+
+msgid "Oktober"
+msgstr "ottobre"
+
+msgid "November"
+msgstr "novembre"
+
+msgid "Dezember"
+msgstr "dicembre"
+
+msgid "Montag"
+msgstr "lunedì"
+
+msgid "Dienstag"
+msgstr "martedì"
+
+msgid "Mittwoch"
+msgstr "mercoledì"
+
+msgid "Donnerstag"
+msgstr "giovedì"
+
+msgid "Freitag"
+msgstr "venerdì"
+
+msgid "Samstag"
+msgstr "sabato"
+
+msgid "Sonntag"
+msgstr "domenica"
+
+msgid "Wir haben nachgezählt – ganz privat, direkt auf deinem PC."
+msgstr "Abbiamo fatto i conti, in privato e direttamente sul tuo PC."
+
+msgid "Die Nachteule"
+msgstr "Il nottambulo"
+
+msgid "{value} % deiner Zeit am PC lagen zwischen 22 und 4 Uhr. Der Mond ist dein festes Teammitglied."
+msgstr "Il {value}% del tuo tempo al PC è stato tra le 22 e le 4. La luna è ormai parte fissa della tua squadra."
+
+msgid "Der Frühaufsteher"
+msgstr "Il mattiniero"
+
+msgid "{value} % deiner Zeit am PC lagen vor 9 Uhr. Erst Kaffee, dann GG."
+msgstr "Il {value}% del tuo tempo al PC è stato prima delle 9. Prima il caffè, poi GG."
+
+msgid "Der Code-Magier"
+msgstr "Il mago del codice"
+
+msgid "{value} Commits in einem Jahr. Deine Tastatur hätte gern Urlaub."
+msgstr "{value} commit in un anno. La tua tastiera vorrebbe le ferie."
+
+msgid "Der Marathon-Zocker"
+msgstr "Il maratoneta del gaming"
+
+msgid "{value} Stunden gezockt. Ausdauer: legendär."
+msgstr "{value} ore di gioco. Resistenza: leggendaria."
+
+msgid "Die treue Seele"
+msgstr "L'anima fedele"
+
+msgid "Du und {value} – eine Beziehung, die hält."
+msgstr "Tu e {value}: una relazione che dura."
+
+msgid "Der Wochenend-Krieger"
+msgstr "Il guerriero del weekend"
+
+msgid "{value} % deiner Zeit am PC fielen aufs Wochenende. Montag ist nur ein Gerücht."
+msgstr "Il {value}% del tuo tempo al PC è caduto nel weekend. Il lunedì è solo una diceria."
+
+msgid "Der Sammler"
+msgstr "Il collezionista"
+
+msgid "{value} neue Apps und Spiele. Dein Verlauf ist ein kleines Museum."
+msgstr "{value} nuove app e giochi. La tua cronologia è un piccolo museo."
+
+msgid "Der Allrounder"
+msgstr "Il tuttofare"
+
+msgid "Ein bisschen von allem – genau die richtige Mischung."
+msgstr "Un po' di tutto: il mix perfetto."
+
+msgid "1 Stunde"
+msgstr "1 ora"
+
+msgid "Was für ein Jahr."
+msgstr "Che anno."
+
+msgid "Mein Jahr mit Frametide"
+msgstr "Il mio anno con Frametide"
+
+msgid "DEIN TYP"
+msgstr "IL TUO TIPO"
+
+msgid "{day}. {month}"
+msgstr "{day} {month}"
+
+msgid "DEIN JAHRESRÜCKBLICK"
+msgstr "IL TUO ANNO"
+
+msgid "Tippen oder wischen →"
+msgstr "Tocca o scorri →"
+
+msgid "GEZOCKT"
+msgstr "GIOCATO"
+
+msgid "Ein entspanntes Jahr – Gras anfassen zählt auch."
+msgstr "Un anno tranquillo: anche uscire all'aria aperta conta."
+
+msgid "Du hattest"
+msgstr "Hai avuto"
+
+msgid "Lieblinge."
+msgstr "dei preferiti."
+
+msgid "Stunden PC an"
+msgstr "ore di PC acceso"
+
+msgid "Mal hochgefahren"
+msgstr "avvii"
+
+msgid "neue Apps"
+msgstr "nuove app"
+
+msgid "Screenshots"
+msgstr "screenshot"
+
+msgid "CODE"
+msgstr "CODICE"
+
+msgid "Commits"
+msgstr "commit"
+
+msgid "Ausgewertet nur auf deinem PC – nichts wird hochgeladen."
+msgstr "Calcolato solo sul tuo PC: non viene caricato nulla."
+
+msgid "Stunden gezockt"
+msgstr "ore di gioco"
+
+msgid "Stunden am PC"
+msgstr "ore al PC"
+
+msgid "TOP-SPIELE"
+msgstr "GIOCHI TOP"
+
+msgid "{n} Minuten"
+msgstr "{n} minuti"
+
+msgid "{n} Stunden"
+msgstr "{n} ore"
+
+msgid "Was für ein Jahr, {name}."
+msgstr "Che anno, {name}."
+
+msgid "Stunde"
+msgstr "ora"
+
+msgid "Stunden"
+msgstr "ore"
+
+msgid "Gesamtspielzeit deiner Steam-Spiele, die du {year} gespielt hast."
+msgstr "Tempo di gioco totale dei giochi Steam che hai giocato nel {year}."
+
+msgid "Genug für ein paar richtig gute Abende."
+msgstr "Abbastanza per qualche serata davvero bella."
+
+msgid "Ab jetzt zählt Frametide selbst mit – nächstes Jahr mit Monaten und allen Launchern."
+msgstr "D'ora in poi Frametide conta da solo: l'anno prossimo con i mesi e tutti i launcher."
+
+msgid "LÄNGSTE NACHT"
+msgstr "LA NOTTE PIÙ LUNGA"
+
+msgid "Am {date} um {time} Uhr warst du noch am PC."
+msgstr "Il {date} alle {time} eri ancora al PC."
+
+msgid "DEIN JAHR IN ZAHLEN"
+msgstr "IL TUO ANNO IN NUMERI"
+
+msgid "Was dein PC so erlebt hat."
+msgstr "Cosa ha vissuto il tuo PC."
+
+msgid "Lieblingstag am PC"
+msgstr "Giorno preferito al PC"
+
+msgid "Als Bild teilen"
+msgstr "Condividi come immagine"
+
+msgid "längste Nacht"
+msgstr "notte più lunga"
+
+msgid "Lieblingstag"
+msgstr "giorno preferito"
+
+msgid "Dein Jahr wird ausgewertet …"
+msgstr "Stiamo analizzando il tuo anno …"
+
+msgid "Bild gespeichert und in die Zwischenablage kopiert"
+msgstr "Immagine salvata e copiata negli appunti"
+
+msgid "Seit {n} Tagen mit Frametide unterwegs."
+msgstr "Da {n} giorni in viaggio con Frametide."
+
+msgid "Das sind {days} Tage am Stück."
+msgstr "Sono {days} giorni di fila."
+
+msgid "Deine Couch kennt inzwischen deine Form."
+msgstr "Il tuo divano ormai conosce la tua forma."
+
+msgid "Dein Stuhl will langsam Miete von dir."
+msgstr "La tua sedia comincia a chiederti l'affitto."
+
+msgid "DEINE TOP {n}"
+msgstr "LA TUA TOP {n}"
+
+msgid "Am fleißigsten warst du in {repo}."
+msgstr "Hai lavorato di più su {repo}."
+
+msgid "Git blame zeigt diesmal auf dich – im besten Sinne."
+msgstr "Stavolta git blame punta su di te, nel senso migliore."
+
+msgid "Dein stärkster Monat: {month} mit {hours}"
+msgstr "Il tuo mese migliore: {month} con {hours}"
+
+msgid "Nur noch eine Runde, oder?"
+msgstr "Solo un'altra partita, vero?"
+
+msgid "Rückblick nicht verfügbar"
+msgstr "Riepilogo non disponibile"
+
+msgid "Die Daten konnten nicht gelesen werden."
+msgstr "Impossibile leggere i dati."
+
+msgid "Bild konnte nicht erstellt werden: {error}"
+msgstr "Impossibile creare l'immagine: {error}"
+

@@ -1,0 +1,10 @@
+[Unit]
+Description=Frametide Recap: every 5 minutes
+
+[Timer]
+OnStartupSec=3min
+OnUnitActiveSec=5min
+AccuracySec=20s
+
+[Install]
+WantedBy=timers.target
