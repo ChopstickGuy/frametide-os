@@ -11,6 +11,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 
 CRAFT_REPOS = {
@@ -27,6 +28,12 @@ VENDOR_DEBS = {
     "epic-games": ("https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/"
                    "EpicGamesLauncher-x86_64.deb", "epic-games-launcher"),
 }
+# Hersteller-Pakete aus GitHub-Releases (SHA256 aus der Release-API, Paketname wird geprüft);
+# „Aktualisieren“ in der Steuerung holt neue Versionen
+GITHUB_DEBS = {
+    "lact": {"repo": "ilya-zlobintsev/LACT", "asset": r"^lact-[0-9.]+-0\.amd64\.ubuntu-2604\.deb$",
+             "package": "lact", "service": "lactd.service"},
+}
 # Werkzeuge aus GitHub-Releases (SHA256-geprüft, nur die erwartete Programmdatei wird entpackt)
 GITHUB_TOOLS = {
     "net-merge": {"repo": "rohit267/net-merge", "asset": r"-linux-x86_64\.tar\.gz$", "binary": "net-merge",
@@ -42,6 +49,9 @@ DRIVER_RE = re.compile(r"^nvidia-driver-(\d+)(-open|-server|-server-open)?$")
 FAN_DRIVERS = {"it87-dkms", "nct6687d-dkms"}
 OPTIONS = {"AMD64V3", "AMD_OVERDRIVE", "SMBUS_LAX", "MITIGATIONS_OFF", "AC_PERFORMANCE"}
 CONF = "/etc/frametide/hwsetup.conf"
+# sched_ext-CPU-Scheduler (Paket frametide-scx); "default" = Standard-Scheduler des Kernels
+SCHEDULERS = {"default", "lavd", "bpfland"}
+SCX_SERVICE = "frametide-scx.service"
 # Optionale neueste Mesa-Treiber (Kisak-PPA, enthält auch 32-Bit-Pakete für Steam)
 MESA_SOURCE = "/etc/apt/sources.list.d/frametide-mesa-latest.sources"
 MESA_KEY = "/usr/share/frametide/keyrings/kisak-mesa.gpg"
@@ -74,6 +84,13 @@ EN = {
     "wird aktualisiert": "updating",
     "Neueste Mesa-Treiber werden eingerichtet": "Setting up latest Mesa drivers",
     "Mesa-Treiber von Ubuntu werden wiederhergestellt": "Restoring Ubuntu's Mesa drivers",
+    "Prüfsumme stimmt nicht – Download verworfen": "checksum mismatch – download discarded",
+    "sched_ext-Scheduler werden installiert": "Installing sched_ext schedulers",
+    "CPU-Scheduler": "CPU scheduler",
+    "ist aktiv": "is active",
+    "Standard-Scheduler des Kernels ist aktiv": "Kernel's default scheduler is active",
+    "ließ sich nicht laden – Standard-Scheduler bleibt aktiv. Details: journalctl -u frametide-scx":
+        "could not be loaded – the default scheduler stays active. Details: journalctl -u frametide-scx",
 }
 
 
@@ -104,6 +121,58 @@ def is_newer(app, version):
     current = subprocess.run(["dpkg-query", "-W", "-f=${Version}", app],
                              capture_output=True, text=True).stdout.split("-")[0]
     return not current or subprocess.run(["dpkg", "--compare-versions", version, "gt", current]).returncode == 0
+
+
+def download(label, url, path):
+    """Datei laden und Fortschritt als „dlstatus:“-Zeilen für Store und Center melden."""
+    last = [-1]
+
+    def progress(blocks, block_size, total):
+        pct = min(100, blocks * block_size * 100 // total) if total > 0 else 0
+        if pct >= last[0] + 5:
+            last[0] = pct
+            print(f"dlstatus:{label}:{pct}:download", flush=True)
+    urllib.request.urlretrieve(url, path, progress)
+
+
+def github_deb_install(app_id, only_newer=False):
+    """Hersteller-.deb aus dem neuesten GitHub-Release: Prüfsumme und Paketname werden geprüft."""
+    spec = GITHUB_DEBS[app_id]
+    say(f"{app_id}:", t("neueste Version wird ermittelt"))
+    with urllib.request.urlopen(f"https://api.github.com/repos/{spec['repo']}/releases/latest", timeout=30) as r:
+        release = json.load(r)
+    asset = next((a for a in release["assets"] if re.search(spec["asset"], a["name"])), None)
+    if asset is None:
+        raise SystemExit(f"{app_id}: kein passendes Paket im Release {release['tag_name']}")
+    if only_newer and not is_newer(spec["package"], release["tag_name"].lstrip("v")):
+        say(app_id, t("ist aktuell"))
+        return
+    expected = (asset.get("digest") or "").removeprefix("sha256:")
+    if not expected or not asset["browser_download_url"].startswith(f"https://github.com/{spec['repo']}/"):
+        raise SystemExit(f"{app_id}: keine Prüfsumme oder unerwartete Adresse – Abbruch")
+    with tempfile.TemporaryDirectory() as tmp:
+        os.chmod(tmp, 0o755)
+        path = os.path.join(tmp, asset["name"])
+        say(app_id, release["tag_name"], t("wird heruntergeladen"), f"({asset['size'] // 1_000_000} MB)")
+        download(app_id, asset["browser_download_url"], path)
+        with open(path, "rb") as f:
+            if hashlib.sha256(f.read()).hexdigest() != expected:
+                raise SystemExit(f"{app_id}: " + t("Prüfsumme stimmt nicht – Download verworfen"))
+        name = subprocess.run(["dpkg-deb", "-f", path, "Package"], capture_output=True, text=True).stdout.strip()
+        if name != spec["package"]:
+            raise SystemExit(f"{app_id}: unerwartetes Paket „{name}“ – Abbruch")
+        say(f"{app_id}:", t("Prüfsumme OK, wird installiert"))
+        run(APT + ["install", path])
+    if spec.get("service"):
+        run(["systemctl", "enable", "--now", spec["service"]], check=False)
+
+
+def github_debs_installed():
+    names = [spec["package"] for spec in GITHUB_DEBS.values()]
+    out = subprocess.run(["dpkg-query", "-W", "-f=${Package} ${db:Status-Abbrev}\n", *names],
+                         capture_output=True, text=True).stdout
+    installed = {line.split()[0] for line in out.splitlines() if line.split()[1:2] == ["ii"]}
+    return [app_id for app_id, spec in GITHUB_DEBS.items() if spec["package"] in installed]
 
 
 def craft_install(apps, only_newer=False):
@@ -150,6 +219,9 @@ def craft_installed():
 
 
 def vendor_install(app_id):
+    if app_id in GITHUB_DEBS:
+        github_deb_install(app_id)
+        return
     if app_id not in VENDOR_DEBS:
         raise SystemExit(f"Unbekanntes Hersteller-Paket: {app_id}")
     url, expected = VENDOR_DEBS[app_id]
@@ -235,14 +307,18 @@ def github_tool_remove(tool_id):
     shutil.rmtree(os.path.join(TOOLS_DIR, tool_id), ignore_errors=True)
 
 
-def set_option(key, value):
-    if key not in OPTIONS or value not in ("yes", "no"):
-        raise SystemExit("Ungültige Option")
+def write_conf(key, value):
     lines = open(CONF).read().splitlines() if os.path.exists(CONF) else []
     lines = [l for l in lines if not l.startswith(f"{key}=")] + [f"{key}={value}"]
     os.makedirs(os.path.dirname(CONF), exist_ok=True)
     with open(CONF, "w") as f:
         f.write("\n".join(lines) + "\n")
+
+
+def set_option(key, value):
+    if key not in OPTIONS or value not in ("yes", "no"):
+        raise SystemExit("Ungültige Option")
+    write_conf(key, value)
     say(f"{key}={value}", t("gespeichert, Einstellungen werden angewendet"))
     if key == "AC_PERFORMANCE":  # nur das Energieprofil, kein Treiber-Durchlauf
         if value == "no":
@@ -250,6 +326,45 @@ def set_option(key, value):
         run(["systemctl", "start", "frametide-power-profile.service"], check=False)
         return
     run(["/usr/sbin/frametide-hwsetup", "--apply"])
+
+
+def scx_state():
+    """(Zustand, Name) des laufenden sched_ext-Schedulers, z. B. ("enabled", "lavd")."""
+    def read(path):
+        try:
+            with open(path) as f:
+                return f.read().strip()
+        except OSError:
+            return ""
+    return read("/sys/kernel/sched_ext/state"), read("/sys/kernel/sched_ext/root/ops")
+
+
+def set_scheduler(name):
+    """sched_ext-Scheduler wählen. Lädt er nicht, bleibt der Standard-Scheduler des Kernels aktiv."""
+    if name not in SCHEDULERS:
+        raise SystemExit("Ungültiger Scheduler")
+    if name != "default" and not os.path.exists("/usr/lib/frametide/scx-start"):
+        say(t("sched_ext-Scheduler werden installiert"))
+        run(["apt-get", "-o", "DPkg::Lock::Timeout=300", "update"])
+        run(APT + ["install", "frametide-scx"])
+    write_conf("SCX_SCHEDULER", name)
+    if name == "default":
+        run(["systemctl", "disable", "--now", SCX_SERVICE], check=False)
+        say(t("Standard-Scheduler des Kernels ist aktiv"))
+        return
+    run(["systemctl", "reset-failed", SCX_SERVICE], check=False)
+    run(["systemctl", "enable", SCX_SERVICE])
+    run(["systemctl", "restart", SCX_SERVICE])
+    for _ in range(40):  # Laden dauert meist unter einer Sekunde
+        state, ops = scx_state()
+        if state == "enabled" and ops.startswith(name):
+            say(f"{t('CPU-Scheduler')} {name}", t("ist aktiv"))
+            return
+        time.sleep(0.25)
+    run(["systemctl", "disable", "--now", SCX_SERVICE], check=False)
+    write_conf("SCX_SCHEDULER", "default")
+    raise SystemExit(f"{name} " + t("ließ sich nicht laden – Standard-Scheduler bleibt aktiv. "
+                                    "Details: journalctl -u frametide-scx"))
 
 
 def ubuntu_codename():
@@ -312,6 +427,9 @@ def main(argv):
         if craft_installed():
             say(t("ArtCraft-Apps werden aktualisiert"))
             craft_install(craft_installed(), only_newer=True)
+        for app_id in github_debs_installed():
+            say(app_id, t("wird aktualisiert"))
+            github_deb_install(app_id, only_newer=True)
         for tool_id in GITHUB_TOOLS:
             if os.path.exists(os.path.join(TOOLS_DIR, tool_id, "VERSION")):
                 say(tool_id, t("wird aktualisiert"))
@@ -362,6 +480,8 @@ def main(argv):
         mesa_latest(args[0] == "on")
     elif cmd == "set-option" and len(args) == 2:
         set_option(*args)
+    elif cmd == "scheduler" and len(args) == 1:
+        set_scheduler(args[0])
     else:
         raise SystemExit(f"Unbekannter Befehl: {cmd}")
     say(t("Fertig"))

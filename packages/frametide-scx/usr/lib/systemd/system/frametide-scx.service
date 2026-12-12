@@ -1,0 +1,16 @@
+[Unit]
+Description=Frametide: sched_ext CPU scheduler (Control → System)
+Documentation=https://github.com/sched-ext/scx
+ConditionPathIsDirectory=/sys/kernel/sched_ext
+After=power-profiles-daemon.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/frametide/scx-start
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -6,8 +6,10 @@ Section: metapackages
 Priority: optional
 Depends: build-essential, clang, cmake, ninja-build, pkg-config, git, git-lfs,
  curl, wget, python3-venv, pipx, podman, distrobox, ripgrep, fd-find, jq,
- openssh-client, iproute2, frametide-tools
+ openssh-client, iproute2, frametide-tools,
+ bat, eza, zoxide, hyperfine, du-dust, git-delta, sccache, tokei
 Recommends: mise, gh
 Description: Frametide OS – Entwickler-Werkzeuge
  Compiler, Build-Systeme, Git, Container (Podman/Distrobox) und
- nützliche Kommandozeilen-Tools.
+ nützliche Kommandozeilen-Tools – darunter schnelle Rust-Werkzeuge: ripgrep (rg),
+ fd, bat, eza, zoxide (z), hyperfine, dust, delta, sccache und tokei.

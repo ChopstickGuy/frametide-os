@@ -1,0 +1,8 @@
+[package]
+name = "frametide-recap-tracker"
+version = "1.0.0"
+description = "Mini-Tracker für den Frametide-Jahresrückblick"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

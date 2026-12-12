@@ -1,0 +1,14 @@
+Package: frametide-scx
+Version: @VERSION@
+Architecture: amd64
+Maintainer: Frametide OS <205694622+ChopstickGuy@users.noreply.github.com>
+Section: admin
+Priority: optional
+Depends: libelf1t64, zlib1g, libzstd1, power-profiles-daemon
+Description: sched_ext-CPU-Scheduler (scx_lavd, scx_bpfland)
+ Austauschbare CPU-Scheduler für den Linux-Kernel, geschrieben in Rust und BPF.
+ scx_lavd hält Spiele unter Last flüssiger (ursprünglich für das Steam Deck
+ entwickelt), scx_bpfland bevorzugt Fenster und Eingaben. Ein- und umschalten:
+ Steuerung → System. Fällt ein Scheduler aus, übernimmt sofort wieder der
+ Standard-Scheduler des Kernels. Gebaut aus dem Quellcode von scx
+ (https://github.com/sched-ext/scx, GPL-2.0-only).

@@ -1,0 +1,5 @@
+# sched_ext-Scheduler (https://github.com/sched-ext/scx) – Quellcode des Release-Tags, beim Paketbau
+# geladen und gegen die Prüfsumme geprüft (packages/build-debs.sh → frametide-scx)
+version=1.1.5
+url=https://github.com/sched-ext/scx/archive/refs/tags/v1.1.5.tar.gz
+sha256=9672727d186629cb5b291a1c48a5f2f16fae9ae127031cc0e7d7658a2b56434a

@@ -14,6 +14,76 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$out"
 
+# Rust-Werkzeugkette (rust/ und frametide-scx). Unter sudo (ISO-Build) fehlt ~/.cargo/bin des
+# Aufrufers im PATH – dann dessen rustup-Installation verwenden.
+CARGO="$(command -v cargo || true)"
+if [ -z "$CARGO" ] && [ -n "${SUDO_USER:-}" ]; then
+    sudo_home="$(getent passwd "$SUDO_USER" | cut -d: -f6)"
+    if [ -x "$sudo_home/.cargo/bin/cargo" ]; then
+        export RUSTUP_HOME="${RUSTUP_HOME:-$sudo_home/.rustup}" CARGO_HOME="${CARGO_HOME:-$sudo_home/.cargo}"
+        CARGO="$sudo_home/.cargo/bin/cargo"
+    fi
+fi
+
+# Frametide-Programme in Rust (rust/): erst die Tests, dann der Release-Build
+build_rust() {
+    local dir="$1" target="$work/rust-target"
+    [ -n "$CARGO" ] || { echo "FEHLER: cargo fehlt – Rust installieren (rustup.rs oder „apt install cargo“)" >&2; exit 1; }
+    CARGO_TARGET_DIR="$target" "$CARGO" test --release --locked --manifest-path "$root/rust/Cargo.toml" \
+        >"$work/rust-test.log" 2>&1 || { cat "$work/rust-test.log" >&2; echo "Rust: Tests fehlgeschlagen" >&2; exit 1; }
+    CARGO_TARGET_DIR="$target" "$CARGO" build --release --locked --quiet --manifest-path "$root/rust/Cargo.toml"
+    install -Dm755 "$target/release/frametide-recap-tracker" "$dir/usr/lib/frametide/frametide-recap-tracker"
+}
+
+# sched_ext-Scheduler: brauchen clang ≥ 19 für BPF (scx_bpfland nutzt bpf_addr_space_cast),
+# libclang (bindgen) sowie libelf/zlib/zstd. In GitHub Actions werden fehlende Pakete nachinstalliert
+# und der Bau ist Pflicht; lokal und im ISO-Build (root) wird ohne sie übersprungen – das Paket
+# kommt dann aus der APT-Quelle, sobald jemand den Scheduler in der Steuerung einschaltet.
+scx_clang() {
+    local c
+    for c in clang-22 clang-21 clang-20 clang-19 clang; do
+        command -v "$c" >/dev/null || continue
+        if [ "$("$c" -dumpversion | cut -d. -f1)" -ge 19 ]; then echo "$c"; return; fi
+    done
+}
+scx_ready() {
+    [ -n "$CARGO" ] && [ -n "$(scx_clang)" ] && command -v pkg-config >/dev/null &&
+        pkg-config --exists libelf zlib libzstd
+}
+scx_required() {
+    [ -n "${FRAMETIDE_REQUIRE_SCX:-}" ] || { [ "${GITHUB_ACTIONS:-}" = true ] && [ "$(id -u)" != 0 ]; }
+}
+scx_prepare() {
+    if ! scx_ready && [ "${GITHUB_ACTIONS:-}" = true ]; then
+        echo "frametide-scx: Build-Abhängigkeiten werden installiert (GitHub Actions)" >&2
+        local sudo=()
+        [ "$(id -u)" = 0 ] || sudo=(sudo -n)
+        "${sudo[@]}" apt-get install -y -qq clang-20 libclang-20-dev libelf-dev zlib1g-dev libzstd-dev pkg-config \
+            >/dev/null || true
+    fi
+    scx_ready
+}
+# Baut scx_lavd/scx_bpfland nach $work/scx-out (Rückgabe ≠ 0 bei Fehler, ohne abzubrechen)
+build_scx() {
+    local out="$work/scx-out" src="$work/scx-src" url sha clang libdir
+    url="$(sed -n 's/^url=//p' "$root/vendor/scx/SOURCE")"
+    sha="$(sed -n 's/^sha256=//p' "$root/vendor/scx/SOURCE")"
+    curl -fsSL --retry 3 -o "$work/scx.tar.gz" "$url" || return 1
+    echo "$sha  $work/scx.tar.gz" | sha256sum --quiet -c - || { echo "scx: Prüfsumme falsch" >&2; return 1; }
+    mkdir -p "$src" && tar -xzf "$work/scx.tar.gz" -C "$src" --strip-components=1 || return 1
+    clang="$(scx_clang)"
+    local env_args=(BPF_CLANG="$clang" CARGO_TARGET_DIR="$work/scx-target")
+    # bindgen soll die libclang passend zum gewählten clang nehmen
+    libdir="$(readlink -f "$(dirname "$(readlink -f "$(command -v "$clang")")")/../lib")"
+    if compgen -G "$libdir/libclang*.so*" >/dev/null; then env_args+=(LIBCLANG_PATH="$libdir"); fi
+    (cd "$src" && env "${env_args[@]}" "$CARGO" build --release --locked -p scx_lavd -p scx_bpfland) \
+        >"$work/scx-build.log" 2>&1 || { tail -n 40 "$work/scx-build.log" >&2; return 1; }
+    install -Dm755 -s "$work/scx-target/release/scx_lavd" "$out/usr/bin/scx_lavd" &&
+        install -Dm755 -s "$work/scx-target/release/scx_bpfland" "$out/usr/bin/scx_bpfland" &&
+        install -Dm644 "$src/LICENSE" "$out/usr/share/doc/frametide-scx/copyright" || return 1
+    rm -rf "$src" "$work/scx.tar.gz" "$work/scx-target"
+}
+
 # Artwork liegt nur in artwork/ und wird beim Bauen in die Pakete kopiert
 install_artwork() {
     local name="$1" dir="$2"
@@ -74,6 +144,7 @@ PY
         ;;
     frametide-tools)
         python3 "$root/tools/i18n.py" compile "$dir/usr/share/locale" >/dev/null
+        build_rust "$dir"
         install -Dm644 "$root/artwork/icon-store.svg" "$dir/usr/share/icons/hicolor/scalable/apps/frametide-store.svg"
         install -Dm644 "$root/artwork/icon-center.svg" "$dir/usr/share/icons/hicolor/scalable/apps/frametide-center.svg"
         install -Dm644 "$root/artwork/icon-dev.svg" "$dir/usr/share/icons/hicolor/scalable/apps/frametide-dev.svg"
@@ -93,6 +164,9 @@ PY
         cp -a "$src/extension/." "$dir/usr/share/gnome-shell/extensions/earport@anoryth.github.io/"
         rm -rf "$src"
         ;;
+    frametide-scx)
+        cp -a "$work/scx-out/." "$dir/"
+        ;;
     frametide-live)
         install -m644 "$root/artwork/logo.svg" "$root/artwork/logo-icon.svg" "$root/artwork/wordmark.png" "$dir/etc/calamares/branding/frametide/"
         ;;
@@ -108,6 +182,18 @@ for pkg in "$here"/frametide-*/; do
         fi
         echo "WARNUNG: meson fehlt – frametide-earport wird übersprungen" >&2
         continue
+    fi
+    if [ "$name" = frametide-scx ]; then
+        if ! scx_prepare; then
+            scx_required && { echo "FEHLER: Werkzeuge für frametide-scx fehlen (cargo, clang ≥ 19, libelf/zlib/zstd-dev)" >&2; exit 1; }
+            echo "WARNUNG: cargo/clang ≥ 19/libelf-dev fehlen – frametide-scx wird übersprungen" >&2
+            continue
+        fi
+        if ! build_scx; then
+            scx_required && { echo "FEHLER: frametide-scx ließ sich nicht bauen" >&2; exit 1; }
+            echo "WARNUNG: frametide-scx ließ sich nicht bauen und wird übersprungen" >&2
+            continue
+        fi
     fi
     cp -a "$pkg" "$work/$name"
     find "$work/$name" -name __pycache__ -type d -prune -exec rm -rf {} +

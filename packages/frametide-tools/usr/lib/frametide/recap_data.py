@@ -1,7 +1,8 @@
 """Jahresrückblick: Zahlen fürs Jahr sammeln – alles lokal, nichts verlässt den PC.
 
 Quellen:
-  * eigener Mini-Tracker (recap_tracker.py, alle 5 Minuten): Spiele und aktive Zeit pro Stunde
+  * eigener Mini-Tracker (frametide-recap-tracker, Rust: rust/recap-tracker, alle 5 Minuten):
+    Spiele und aktive Zeit pro Stunde
   * Systemprotokoll: Starts, Laufzeit (ohne Standby), späteste Nacht
   * Steam (Gesamtspielzeit) als Ersatz, solange der Tracker das Jahr noch nicht abdeckt
   * Store-Installationen (apt-Verlauf, Flatpak), Screenshots, Git-Commits
@@ -22,27 +23,6 @@ DATA_HOME = os.environ.get("XDG_DATA_HOME", os.path.join(HOME, ".local", "share"
 CONFIG_HOME = os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config"))
 TRACK_DIR = os.path.join(DATA_HOME, "frametide", "recap")
 TRACKING_OFF = os.path.join(CONFIG_HOME, "frametide", "recap-tracking-off")
-SAMPLE_MINUTES = 5
-
-# Windows-Programme, die keine Spiele sind (Launcher, Wine-Dienste, Helfer)
-WINE_IGNORE = re.compile(
-    r"^(explorer|services|winedevice|plugplay|svchost|rpcss|tabtip|conhost|start|wineboot|winemenubuilder|"
-    r"steam|steamwebhelper|steamerrorreporter|epicgameslauncher|epicwebhelper|epiconlineservices.*|"
-    r"battle\.net.*|agent|blizzard.*|ubisoftconnect|upc|uplaywebcore|eadesktop|eabackgroundservice|"
-    r"galaxyclient.*|gog.*|rockstarservice|launcher.*|socialclub.*|crashreport.*|unitycrashhandler.*|"
-    r"easyanticheat.*|start_protected_game|beservice.*|vc_redist.*|dxsetup|uninstall.*|setup.*|"
-    r"installer.*|iexplore|msedgewebview2|cefsharp.*|qtwebengineprocess)$", re.I)
-WINE_MIN_RSS_KB = 300 * 1024
-# Schöne Namen für bekannte Spiele außerhalb von Steam
-KNOWN_EXES = {
-    "fortniteclient-win64-shipping": "Fortnite",
-    "wow": "World of Warcraft", "wowclassic": "World of Warcraft Classic",
-    "overwatch": "Overwatch 2", "diablo iv": "Diablo IV", "diablo immortal": "Diablo Immortal",
-    "hearthstone": "Hearthstone", "rocketleague": "Rocket League", "gta5": "GTA V",
-    "valorant": "Valorant", "leagueclient": "League of Legends", "league of legends": "League of Legends",
-    "eldenring": "Elden Ring", "cyberpunk2077": "Cyberpunk 2077", "witcher3": "The Witcher 3",
-    "fallguys_client_game": "Fall Guys", "genshinimpact": "Genshin Impact",
-}
 
 
 # --------------------------------------------------------------- Hilfen
@@ -72,67 +52,6 @@ def install_time():
     return int(out) if out.isdigit() and int(out) > 0 else None
 
 
-# ------------------------------------------------------- laufende Spiele
-
-def _environ(pid):
-    env = {}
-    for item in _read(f"/proc/{pid}/environ", "rb").split(b"\0"):
-        key, sep, value = item.partition(b"=")
-        if sep and key in (b"SteamAppId", b"SteamGameId"):
-            env[key.decode()] = value.decode(errors="replace")
-    return env
-
-
-def _rss_kb(pid):
-    m = re.search(r"^VmRSS:\s+(\d+)", _read(f"/proc/{pid}/status"), re.M)
-    return int(m.group(1)) if m else 0
-
-
-def pretty_exe(exe):
-    base = re.split(r"[\\/]", exe)[-1]
-    stem = re.sub(r"\.exe$", "", base, flags=re.I)
-    if stem.lower() in KNOWN_EXES:
-        return KNOWN_EXES[stem.lower()]
-    stem = re.sub(r"(-Win64-Shipping|-Win64|_x64|x64|_dx12|_dx11|_DX12|_DX11|_BE|_EAC)$", "", stem, flags=re.I)
-    stem = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", stem.replace("_", " ").replace("-", " "))
-    return " ".join(stem.split()) or base
-
-
-def running_games(steam_names=None):
-    """Spiele, die gerade laufen: {Schlüssel: Name}. Nur eigene Prozesse werden gelesen."""
-    found, wine = {}, []
-    uid = os.getuid()
-    for pid in filter(str.isdigit, os.listdir("/proc")):
-        try:
-            if os.stat(f"/proc/{pid}").st_uid != uid:
-                continue
-        except OSError:
-            continue
-        env = _environ(pid)
-        appid = env.get("SteamAppId", "")
-        if appid.isdigit() and appid != "0":
-            found.setdefault(f"steam:{appid}", None)
-            continue
-        cmd = _read(f"/proc/{pid}/cmdline", "rb").split(b"\0")
-        first = cmd[0].decode(errors="replace") if cmd else ""
-        if first.lower().endswith(".exe"):
-            stem = re.sub(r"\.exe$", "", re.split(r"[\\/]", first)[-1], flags=re.I)
-            if not WINE_IGNORE.match(stem):
-                wine.append((_rss_kb(pid), first))
-        elif os.path.basename(first) == "java" and b"minecraft" in b" ".join(cmd).lower():
-            found["minecraft"] = "Minecraft"
-    for rss, exe in sorted(wine, reverse=True):
-        if rss >= WINE_MIN_RSS_KB:
-            name = pretty_exe(exe)
-            found[f"exe:{name.lower()}"] = name
-            break
-    if any(v is None for v in found.values()):
-        names = steam_names if steam_names is not None else dict(games.installed_games())
-        for key in [k for k, v in found.items() if v is None]:
-            found[key] = names.get(key.split(":", 1)[1], key.split(":", 1)[1])
-    return found
-
-
 # --------------------------------------------------------------- Tracker
 
 def track_file(year):
@@ -148,31 +67,6 @@ def load_track(year):
     except (OSError, ValueError):
         pass
     return {"v": 1, "days": {}, "names": {}}
-
-
-def save_track(year, data):
-    os.makedirs(TRACK_DIR, exist_ok=True)
-    path = track_file(year)
-    tmp = f"{path}.tmp"
-    with open(tmp, "w") as f:
-        json.dump(data, f, separators=(",", ":"))
-    os.replace(tmp, path)
-
-
-def record_sample(now, active, running):
-    """Eine Messung (alle SAMPLE_MINUTES) eintragen."""
-    tm = time.localtime(now)
-    data = load_track(tm.tm_year)
-    day = data["days"].setdefault(time.strftime("%Y-%m-%d", tm), {"a": [0] * 24, "g": {}})
-    if active:
-        day["a"][tm.tm_hour] += SAMPLE_MINUTES
-        minute = tm.tm_hour * 60 + tm.tm_min
-        if tm.tm_hour < 6:
-            day["late"] = max(day.get("late", 0), minute)
-    for key, name in running.items():
-        day["g"].setdefault(key, [0] * 24)[tm.tm_hour] += SAMPLE_MINUTES
-        data["names"][key] = name
-    save_track(tm.tm_year, data)
 
 
 # ------------------------------------------------------- Systemprotokoll

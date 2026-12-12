@@ -148,7 +148,7 @@ def build_plan(gpus, cpu, conf):
             plan.notes.append("Ältere AMD-GPU (GCN 1/2) wird auf amdgpu umgestellt → Vulkan/RADV verfügbar.")
         if conf.get("AMD_OVERDRIVE") == "yes":
             plan.kernel_params.append("amdgpu.ppfeaturemask=0xffffffff")
-            plan.notes.append("AMD-Overdrive aktiv: Übertakten/Undervolting in CoreCtrl möglich.")
+            plan.notes.append("AMD-Overdrive aktiv: Übertakten/Undervolting in LACT oder CoreCtrl möglich.")
 
     if "intel" in vendors:
         plan.packages.add("intel-media-va-driver-non-free")

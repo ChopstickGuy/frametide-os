@@ -30,6 +30,9 @@ updates.
   `ntsync`, larger shader caches and flat mouse acceleration are switched on.
 - **Tuned, but nothing exotic.** zram, a per-drive I/O scheduler, `preempt=full`, `noatime`,
   BBR and higher file limits. Updates run at idle priority.
+- **Swappable CPU scheduler.** *Control → System* switches to the sched_ext schedulers
+  `scx_lavd` (gaming, originally built for the Steam Deck) or `scx_bpfland` (desktop) at runtime –
+  written in Rust and BPF. If one fails, the kernel falls back to its default scheduler instantly.
 - **No Snap and no telemetry.** Apps come from apt and Flathub.
 - **Window layouts.** Drag a window to the top edge and pick a layout (from Ubuntu 26.10).
 - **Updates without reinstalling.** Frametide's own apps and settings update through
@@ -152,12 +155,14 @@ scripts/chroot-install.sh    package installation inside the image
 packages/                    Frametide .deb packages (build-debs.sh)
   frametide-base             tuning, boot, zram, sysctl, branding
   frametide-hwsetup          hardware and driver detection
-  frametide-gaming           gaming stack
+  frametide-gaming           gaming stack, OpenCL via Rusticl
+  frametide-scx              sched_ext CPU schedulers (scx_lavd, scx_bpfland), built from source
   frametide-desktop          GNOME settings, wallpapers, sounds, cursor, boot splash
   frametide-tools            App Store, Control, Develop, PC Move, Bench, Welcome
   frametide-hardware         OpenRGB, CoolerControl, sensors
   frametide-apps             default apps, Chrome/VS Code on first boot
   frametide-live             live session and Calamares installer
+rust/                        Frametide programs in Rust (recap tracker), no external crates
 artwork/                     logos (SVG) and generators for wallpapers, sounds, cursor, splash
 po/                          translations (tools/i18n.py)
 tools/                       package check, CI install test, icon fetcher, i18n

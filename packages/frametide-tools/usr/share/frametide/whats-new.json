@@ -1,6 +1,49 @@
 {
  "releases": [
   {
+   "id": "2026-12-12",
+   "date": "12.12.2026",
+   "title": "Mehr Leistung mit Rust",
+   "title_en": "More performance with Rust",
+   "items": [
+    {
+     "icon": "power-profile-performance-symbolic",
+     "title": "CPU-Scheduler für Spiele",
+     "title_en": "A CPU scheduler for gaming",
+     "text": "Neu in Steuerung → System: LAVD hält Spiele unter Last flüssiger (ursprünglich fürs Steam Deck entwickelt), bpfland bevorzugt Fenster und Eingaben. Wirkt sofort, ohne Neustart – und fällt er aus, übernimmt automatisch wieder der Standard-Scheduler.",
+     "text_en": "New in Control → System: LAVD keeps games smoother under load (originally built for the Steam Deck), bpfland favours windows and input. Takes effect immediately, no restart – and if it ever fails, the default scheduler takes over automatically."
+    },
+    {
+     "icon": "video-display-symbolic",
+     "title": "LACT im App Store",
+     "title_en": "LACT in the App Store",
+     "text": "Grafikkarte übertakten, undervolten und Lüfterkurven setzen – für AMD, NVIDIA und Intel. Wird mit geprüfter Prüfsumme installiert und über „Alles aktualisieren“ aktuell gehalten.",
+     "text_en": "Overclock and undervolt your graphics card and set fan curves – for AMD, NVIDIA and Intel. Installed with a verified checksum and kept up to date by “Update all”."
+    },
+    {
+     "icon": "emblem-system-symbolic",
+     "title": "OpenCL für AMD und Intel",
+     "title_en": "OpenCL for AMD and Intel",
+     "text": "Rusticl, Mesas OpenCL-Treiber in Rust, ist jetzt eingerichtet: Programme wie Darktable können die Grafikkarte mitrechnen lassen.",
+     "text_en": "Rusticl, Mesa's OpenCL driver written in Rust, is now set up: apps like Darktable can let the graphics card help out."
+    },
+    {
+     "icon": "utilities-terminal-symbolic",
+     "title": "Schnelle Werkzeuge fürs Terminal",
+     "title_en": "Fast tools for the terminal",
+     "text": "Mit den Entwickler-Werkzeugen kommen bat, eza, zoxide („z ordner“), hyperfine, dust, delta, sccache und tokei. uv und Ruff für Python gibt es in Develop, Alacritty und WezTerm im App Store.",
+     "text_en": "The developer tools now include bat, eza, zoxide (“z folder”), hyperfine, dust, delta, sccache and tokei. uv and Ruff for Python are in Develop, Alacritty and WezTerm in the App Store."
+    },
+    {
+     "icon": "starred-symbolic",
+     "title": "Rückblick-Tracker in Rust",
+     "title_en": "Year in Review tracker in Rust",
+     "text": "Der Tracker für den Jahresrückblick ist neu in Rust geschrieben: ein Durchlauf dauert Millisekunden statt einer Zehntelsekunde und braucht einen Bruchteil des Speichers – auch während du spielst.",
+     "text_en": "The Year in Review tracker has been rewritten in Rust: a run takes milliseconds instead of a tenth of a second and uses a fraction of the memory – even while you play."
+    }
+   ]
+  },
+  {
    "id": "2026-12-03",
    "date": "03.12.2026",
    "title": "Jahresrückblick & Fortnite",

@@ -1009,6 +1009,24 @@
      "summary_en": "Very fast code editor"
     },
     {
+     "id": "alacritty",
+     "name": "Alacritty",
+     "summary": "Sehr schnelles Terminal mit GPU-Beschleunigung (Rust)",
+     "summary_en": "Very fast GPU-accelerated terminal (Rust)",
+     "icon": "Alacritty",
+     "source": "apt",
+     "ref": "alacritty"
+    },
+    {
+     "id": "wezterm",
+     "name": "WezTerm",
+     "summary": "GPU-Terminal mit Tabs, geteilten Fenstern und Lua-Konfiguration (Rust)",
+     "summary_en": "GPU terminal with tabs, split panes and Lua configuration (Rust)",
+     "icon": "org.wezfurlong.wezterm",
+     "source": "flatpak",
+     "ref": "org.wezfurlong.wezterm"
+    },
+    {
      "id": "podman-desktop",
      "name": "Podman Desktop",
      "summary": "Container grafisch verwalten",
@@ -1414,6 +1432,17 @@
      "ref": "coolercontrol",
      "featured": true,
      "summary_en": "Control fan curves, pumps and AIO coolers"
+    },
+    {
+     "id": "lact",
+     "name": "LACT",
+     "summary": "Grafikkarte übertakten, undervolten und Lüfterkurven setzen – AMD, NVIDIA und Intel",
+     "summary_en": "Overclock and undervolt your graphics card and set fan curves – AMD, NVIDIA and Intel",
+     "icon": "io.github.ilya_zlobintsev.LACT",
+     "source": "vendor",
+     "ref": "lact",
+     "package": "lact",
+     "featured": true
     },
     {
      "id": "corectrl",

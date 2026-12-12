@@ -24,7 +24,7 @@ FLATHUB_EQUIV = {
     "piper": "org.freedesktop.Piper", "solaar": "io.github.pwr_solaar.solaar",
     "openrazer": "app.polychromatic.controller", "corectrl": "org.corectrl.CoreCtrl",
     "gparted": "org.gnome.GParted", "timeshift": "com.linuxmint.timeshift",
-    "resources": "net.nokyan.Resources",
+    "resources": "net.nokyan.Resources", "lact": "io.github.ilya_zlobintsev.LACT",
 }
 
 
@@ -32,6 +32,7 @@ FLATHUB_EQUIV = {
 ICON_URLS = {
     "net-merge": "https://raw.githubusercontent.com/rohit267/net-merge/main/docs/icon.png",
     "sniffnet": "https://raw.githubusercontent.com/GyulyVGC/sniffnet/main/resources/logos/raw/icon.png",
+    "alacritty": "https://raw.githubusercontent.com/alacritty/alacritty/master/extra/logo/compat/alacritty-term.png",
 }
 
 

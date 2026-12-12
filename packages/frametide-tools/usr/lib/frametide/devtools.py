@@ -68,6 +68,9 @@ LANGUAGES = [
     ("deno", "Deno", "deno"),
     ("ruby", "Ruby", "ruby"),
     ("zig", "Zig", "zig"),
+    # Python-Werkzeuge in Rust: uv ersetzt pip/venv (vielfach schneller), Ruff ist Linter + Formatter
+    ("uv", "uv (Python)", "uv"),
+    ("ruff", "Ruff (Python)", "ruff"),
 ]
 
 

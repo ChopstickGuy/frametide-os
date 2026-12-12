@@ -749,7 +749,7 @@ class SystemPage(Adw.PreferencesPage):
                 ("AMD64V3", _("x86-64-v3-optimierte Pakete"),
                  _("Schnellere Pakete für CPUs ab Intel Haswell / AMD Zen (experimentell)")),
                 ("AMD_OVERDRIVE", _("AMD-GPU-Übertaktung freischalten"),
-                 _("Erlaubt Übertakten und Undervolting in CoreCtrl. Neustart nötig.")),
+                 _("Erlaubt Übertakten und Undervolting in LACT oder CoreCtrl. Neustart nötig.")),
                 ("MITIGATIONS_OFF", _("CPU-Sicherheitsbremsen abschalten"),
                  _("Mehr Leistung v. a. auf älteren CPUs, aber weniger Schutz vor Spectre & Co. "
                    "Nur für reine Gaming-PCs. Neustart nötig."))):
@@ -766,6 +766,8 @@ class SystemPage(Adw.PreferencesPage):
             ac.connect("notify::active", self.option_changed, "AC_PERFORMANCE")
             self.option_rows.append(ac)
             perf.add(ac)
+        if os.path.isdir("/sys/kernel/sched_ext"):
+            perf.add(self.scheduler_row(conf))
         perf.add(self.task)
         self.add(perf)
 
@@ -802,6 +804,53 @@ class SystemPage(Adw.PreferencesPage):
                                lambda: Gio.Subprocess.new(["frametide-migrate"], Gio.SubprocessFlags.NONE)))
         tools.add(move)
         self.add(tools)
+
+    SCHEDULERS = ("default", "lavd", "bpfland")
+
+    def scheduler_row(self, conf):
+        """sched_ext: CPU-Scheduler zur Laufzeit tauschen (Paket frametide-scx, Dienst frametide-scx)."""
+        labels = (_("Standard (Linux)"), _("LAVD – für Spiele"), _("bpfland – für den Desktop"))
+        row = Adw.ComboRow(title=_("CPU-Scheduler"), model=Gtk.StringList.new(labels))
+        current = conf.get("SCX_SCHEDULER", "default")
+        self.scheduler_index = self.SCHEDULERS.index(current) if current in self.SCHEDULERS else 0
+        row.set_selected(self.scheduler_index)
+        self.show_scheduler(row)
+        row.connect("notify::selected", self.scheduler_changed)
+        self.option_rows.append(row)
+        return row
+
+    def show_scheduler(self, row):
+        state = ft.run(["cat", "/sys/kernel/sched_ext/state"]).strip()
+        ops = ft.run(["cat", "/sys/kernel/sched_ext/root/ops"]).strip().split("_")[0]
+        now = (_("Aktiv: {name}").format(name=ops) if state == "enabled" and ops
+               else _("Aktiv: Standard-Scheduler des Kernels"))
+        row.set_subtitle(_("LAVD hält Spiele unter Last flüssiger (ursprünglich fürs Steam Deck entwickelt), "
+                           "bpfland bevorzugt Fenster und Eingaben. Wirkt sofort, ohne Neustart.") + "\n" + now)
+
+    def scheduler_changed(self, row, _param):
+        """Wie option_changed: anwenden, solange es läuft andere Schalter sperren, bei Fehler zurück."""
+        if self.reverting:
+            return
+        if self.task.running:
+            self.reverting = True
+            row.set_selected(self.scheduler_index)
+            self.reverting = False
+            return
+        for r in self.option_rows:
+            r.set_sensitive(False)
+
+        def done(status):
+            for r in self.option_rows:
+                r.set_sensitive(True)
+            if status == 0:
+                self.scheduler_index = row.get_selected()
+            else:
+                self.reverting = True
+                row.set_selected(self.scheduler_index)
+                self.reverting = False
+            self.show_scheduler(row)
+        self.task.start(_("CPU-Scheduler wird umgestellt …"),
+                        ft.helper_argv("scheduler", self.SCHEDULERS[row.get_selected()]), done)
 
     def recap_tracking_changed(self, row, _param):
         import recap_data

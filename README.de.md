@@ -31,6 +31,10 @@ Darunter ist es weiterhin Ubuntu: dieselben Pakete, dieselbe Dokumentation und f
   vorinstalliert, `ntsync`, größere Shader-Caches und lineare Mausbeschleunigung aktiv.
 - **Abgestimmt, aber nichts Exotisches.** zram, I/O-Scheduler je Laufwerkstyp, `preempt=full`,
   `noatime`, BBR, höhere Dateilimits. Updates laufen mit niedrigster Priorität.
+- **Austauschbarer CPU-Scheduler.** In *Steuerung → System* lassen sich die sched_ext-Scheduler
+  `scx_lavd` (Spiele, ursprünglich fürs Steam Deck) oder `scx_bpfland` (Desktop) im laufenden
+  Betrieb einschalten – geschrieben in Rust und BPF. Fällt einer aus, übernimmt sofort wieder der
+  Standard-Scheduler des Kernels.
 - **Kein Snap, keine Telemetrie.** Apps kommen aus apt und Flathub.
 - **Fenster-Layouts.** Fenster an den oberen Rand ziehen und ein Layout wählen (aus Ubuntu 26.10).
 - **Updates ohne Neuinstallation.** Frametides eigene Apps und Einstellungen kommen über

@@ -4,6 +4,6 @@ ConditionPathExists=!%h/.config/frametide/recap-tracking-off
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/python3 /usr/lib/frametide/recap_tracker.py
+ExecStart=/usr/lib/frametide/frametide-recap-tracker
 Nice=19
 IOSchedulingClass=idle

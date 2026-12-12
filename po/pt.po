@@ -413,8 +413,8 @@ msgstr "Pacotes mais rápidos para CPUs Intel Haswell / AMD Zen e mais recentes 
 msgid "AMD-GPU-Übertaktung freischalten"
 msgstr "Desbloquear overclock da GPU AMD"
 
-msgid "Erlaubt Übertakten und Undervolting in CoreCtrl. Neustart nötig."
-msgstr "Permite overclock e undervolt no CoreCtrl. Requer reinício."
+msgid "Erlaubt Übertakten und Undervolting in LACT oder CoreCtrl. Neustart nötig."
+msgstr "Permite overclock e undervolt no LACT ou CoreCtrl. Requer reinício."
 
 msgid "CPU-Sicherheitsbremsen abschalten"
 msgstr "Desativar as mitigações de segurança da CPU"
@@ -1539,3 +1539,26 @@ msgstr "Não foi possível ler os dados."
 msgid "Bild konnte nicht erstellt werden: {error}"
 msgstr "Não foi possível criar a imagem: {error}"
 
+msgid "CPU-Scheduler"
+msgstr "Escalonador da CPU"
+
+msgid "Standard (Linux)"
+msgstr "Padrão (Linux)"
+
+msgid "LAVD – für Spiele"
+msgstr "LAVD – para jogos"
+
+msgid "bpfland – für den Desktop"
+msgstr "bpfland – para o ambiente de trabalho"
+
+msgid "Aktiv: {name}"
+msgstr "Ativo: {name}"
+
+msgid "Aktiv: Standard-Scheduler des Kernels"
+msgstr "Ativo: o escalonador padrão do kernel"
+
+msgid "LAVD hält Spiele unter Last flüssiger (ursprünglich fürs Steam Deck entwickelt), bpfland bevorzugt Fenster und Eingaben. Wirkt sofort, ohne Neustart."
+msgstr "O LAVD mantém os jogos mais fluidos sob carga (criado originalmente para o Steam Deck), o bpfland dá prioridade a janelas e entrada. Efeito imediato, sem reiniciar."
+
+msgid "CPU-Scheduler wird umgestellt …"
+msgstr "A mudar o escalonador da CPU …"

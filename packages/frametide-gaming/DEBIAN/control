@@ -6,9 +6,10 @@ Section: metapackages
 Priority: optional
 Depends: frametide-base, frametide-hwsetup, steam-installer, steam-devices, gamemode,
  mangohud, gamescope, mesa-vulkan-drivers, mesa-va-drivers, libvulkan1,
- vulkan-tools, mesa-utils
-Recommends: lutris, goverlay, vkbasalt, corectrl
+ vulkan-tools, mesa-utils, mesa-opencl-icd
+Recommends: lutris, goverlay, vkbasalt, corectrl, frametide-scx
 Description: Frametide OS – Gaming-Stack
  Steam, GameMode, MangoHud, Gamescope und Vulkan-Treiber, vorkonfiguriert
  für maximale Leistung. 32-Bit-Treiber installiert frametide-hwsetup passend
- zur erkannten Grafikkarte.
+ zur erkannten Grafikkarte. OpenCL für AMD/Intel über Rusticl (Mesa), dazu die
+ sched_ext-CPU-Scheduler zum Einschalten in der Steuerung.

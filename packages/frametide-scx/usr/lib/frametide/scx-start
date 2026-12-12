@@ -1,0 +1,13 @@
+#!/bin/sh
+# Startet den in Steuerung → System gewählten sched_ext-Scheduler (SCX_SCHEDULER in hwsetup.conf).
+# Stürzt er ab oder wird er beendet, schaltet der Kernel sofort auf seinen Standard-Scheduler zurück.
+#  • lavd: für Spiele. --autopower folgt dem Energieprofil – am Netzteil „Leistung“ (siehe
+#    power-profile-auto) heißt volle Leistung, im Akkubetrieb arbeitet er sparsamer.
+#  • bpfland: bevorzugt interaktive Programme (Fenster, Eingaben, Audio).
+conf=/etc/frametide/hwsetup.conf
+sched="$(sed -n 's/^SCX_SCHEDULER=//p' "$conf" 2>/dev/null | tail -n 1 | tr -d "\"' ")"
+case "$sched" in
+    lavd) exec /usr/bin/scx_lavd --autopower ;;
+    bpfland) exec /usr/bin/scx_bpfland ;;
+    *) echo "Kein sched_ext-Scheduler gewählt – Standard-Scheduler des Kernels bleibt aktiv"; exit 0 ;;
+esac
