@@ -4,6 +4,9 @@
 Wird ausschließlich per pkexec aufgerufen (Polkit-Aktion org.frametide.helper)
 und führt nur fest definierte, geprüfte Befehle aus – keine beliebigen Kommandos.
 """
+# Python-Fassung: wird als /usr/lib/frametide/frametide-helper.py installiert und dient als
+# Rückfallebene für die Rust-Fassung (rust/helper). Änderungen an Befehlen immer in beiden
+# Fassungen machen – sie müssen sich gleich verhalten.
 import hashlib
 import json
 import os
@@ -36,7 +39,7 @@ GITHUB_DEBS = {
 }
 # Werkzeuge aus GitHub-Releases (SHA256-geprüft, nur die erwartete Programmdatei wird entpackt)
 GITHUB_TOOLS = {
-    "net-merge": {"repo": "rohit267/net-merge", "asset": r"-linux-x86_64\.tar\.gz$", "binary": "net-merge",
+    "net-merge": {"repo": "net-merge/net-merge", "asset": r"-linux-x86_64\.tar\.gz$", "binary": "net-merge",
                   "caps": "cap_net_admin,cap_net_raw+ep", "exec": "net-merge tray",
                   "name": "net-merge", "comment": "Alle Internetverbindungen gleichzeitig nutzen",
                   "icon": "network-transmit-receive"},

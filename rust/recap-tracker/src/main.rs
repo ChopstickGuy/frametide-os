@@ -6,9 +6,8 @@
 //! ein Durchlauf nur wenige Millisekunden und kaum Speicher – auch während ein Spiel läuft.
 
 mod games;
-mod json;
 
-use json::Value;
+use frametide_common::json::{self, Value};
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};

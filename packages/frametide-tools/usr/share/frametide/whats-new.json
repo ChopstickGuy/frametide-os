@@ -1,6 +1,28 @@
 {
  "releases": [
   {
+   "id": "2026-12-12-2",
+   "date": "12.12.2026",
+   "title": "Neuer Unterbau für Updates und App Store",
+   "title_en": "New foundation for updates and the App Store",
+   "items": [
+    {
+     "icon": "software-update-available-symbolic",
+     "title": "Installieren und Aktualisieren in Rust",
+     "title_en": "Installing and updating in Rust",
+     "text": "Der Teil, der für App Store und Steuerung installiert, aktualisiert und Prüfsummen kontrolliert, ist jetzt in Rust geschrieben. Für dich ändert sich nichts – die bisherige Fassung bleibt als Sicherheitsnetz an Bord und springt bei einem unerwarteten Fehler automatisch ein.",
+     "text_en": "The part that installs, updates and verifies checksums for the App Store and Control is now written in Rust. Nothing changes for you – the previous version stays on board as a safety net and steps in automatically if anything unexpected happens."
+    },
+    {
+     "icon": "network-workgroup-symbolic",
+     "title": "net-merge lässt sich wieder installieren",
+     "title_en": "net-merge installs again",
+     "text": "Das Projekt ist auf GitHub umgezogen; der App Store kennt die neue Adresse.",
+     "text_en": "The project moved on GitHub; the App Store knows the new address."
+    }
+   ]
+  },
+  {
    "id": "2026-12-12",
    "date": "12.12.2026",
    "title": "Mehr Leistung mit Rust",

@@ -1,0 +1,8 @@
+[package]
+name = "frametide-common"
+version = "1.0.0"
+description = "Gemeinsame Bausteine der Frametide-Programme (JSON, SHA-256)"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

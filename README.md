@@ -162,7 +162,7 @@ packages/                    Frametide .deb packages (build-debs.sh)
   frametide-hardware         OpenRGB, CoolerControl, sensors
   frametide-apps             default apps, Chrome/VS Code on first boot
   frametide-live             live session and Calamares installer
-rust/                        Frametide programs in Rust (recap tracker), no external crates
+rust/                        Frametide programs in Rust (root helper, recap tracker), no external crates
 artwork/                     logos (SVG) and generators for wallpapers, sounds, cursor, splash
 po/                          translations (tools/i18n.py)
 tools/                       package check, CI install test, icon fetcher, i18n

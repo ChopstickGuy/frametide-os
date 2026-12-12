@@ -1,0 +1,13 @@
+[package]
+name = "frametide-helper"
+version = "1.0.0"
+description = "Privilegierte Aktionen für Frametide Store und Center (pkexec)"
+edition.workspace = true
+license.workspace = true
+
+[features]
+# Nur für Tests: FT_SANDBOX lenkt Pfade und Programme um. Nie im Paket aktivieren.
+sandbox = []
+
+[dependencies]
+frametide-common = { path = "../common" }

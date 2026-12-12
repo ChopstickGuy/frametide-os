@@ -33,6 +33,10 @@ build_rust() {
         >"$work/rust-test.log" 2>&1 || { cat "$work/rust-test.log" >&2; echo "Rust: Tests fehlgeschlagen" >&2; exit 1; }
     CARGO_TARGET_DIR="$target" "$CARGO" build --release --locked --quiet --manifest-path "$root/rust/Cargo.toml"
     install -Dm755 "$target/release/frametide-recap-tracker" "$dir/usr/lib/frametide/frametide-recap-tracker"
+    # Root-Helfer: die Rust-Fassung übernimmt den Pfad aus der Polkit-Regel, die Python-Fassung
+    # (im Repo weiter unter frametide-helper, damit die CI sie prüft) bleibt als Rückfallebene
+    mv "$dir/usr/lib/frametide/frametide-helper" "$dir/usr/lib/frametide/frametide-helper.py"
+    install -Dm755 "$target/release/frametide-helper" "$dir/usr/lib/frametide/frametide-helper"
 }
 
 # sched_ext-Scheduler: brauchen clang ≥ 19 für BPF (scx_bpfland nutzt bpf_addr_space_cast),

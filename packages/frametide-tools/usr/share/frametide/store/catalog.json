@@ -850,8 +850,8 @@
      "ref": "net-merge",
      "experimental": true,
      "featured": true,
-     "warning": "net-merge ist erst wenige Tage alt (github.com/rohit267/net-merge). Es verteilt neue Verbindungen auf alle Leitungen – Steam-Downloads, Browser und Torrents werden schneller, ein einzelner großer Download nicht. Bedienung über das Symbol oben rechts. Bei Problemen einfach wieder entfernen.",
-     "warning_en": "net-merge is only a few days old (github.com/rohit267/net-merge). It spreads new connections over all links – Steam downloads, browsers and torrents get faster, a single large download does not. Control it from the icon at the top right. If anything goes wrong, just remove it again."
+     "warning": "net-merge ist erst wenige Tage alt (github.com/net-merge/net-merge). Es verteilt neue Verbindungen auf alle Leitungen – Steam-Downloads, Browser und Torrents werden schneller, ein einzelner großer Download nicht. Bedienung über das Symbol oben rechts. Bei Problemen einfach wieder entfernen.",
+     "warning_en": "net-merge is only a few days old (github.com/net-merge/net-merge). It spreads new connections over all links – Steam downloads, browsers and torrents get faster, a single large download does not. Control it from the icon at the top right. If anything goes wrong, just remove it again."
     },
     {
      "id": "zapzap",
